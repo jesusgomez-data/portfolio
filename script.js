@@ -851,7 +851,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initRegionSwitch();
 });
 
-/* ── Assistant AI (RAG + Embeddings + Leads) ────────── */
+/* ── Assistant AI (RAG + Guardrails + Anti-Repetition + Form Handoff) ── */
 function initAssistant() {
     const trigger = document.getElementById('assistant-trigger');
     const chatbox = document.getElementById('assistant-chatbox');
@@ -863,6 +863,8 @@ function initAssistant() {
     const sendBtn = document.getElementById('chat-send');
 
     if (!trigger || !chatbox || !closeBtn) return;
+
+    let lastUserQueryText = '';
 
     // Show tooltip after 3s, then re-show every 45s if chat is still closed
     function showTooltip() {
@@ -888,14 +890,109 @@ function initAssistant() {
         chatbox.classList.remove('open');
     });
 
+    // Helper: Navigate to #contacto form and pre-fill user's query
+    function handoffToContactForm(options = {}) {
+        const projectType = options.projectType || 'Página web';
+        const prefillText = (options.prefill || lastUserQueryText || '').trim();
+        const contactSection = document.getElementById('contacto');
+
+        if (!contactSection) {
+            window.location.href = `index.html#contacto`;
+            return;
+        }
+
+        // On mobile/tablet, close the chatbox so the user sees the contact form clearly
+        if (window.innerWidth <= 900) {
+            chatbox.classList.remove('open');
+        }
+
+        if (typeof window.selectProjectType === 'function') {
+            window.selectProjectType(projectType, 'assistant_rag_handoff');
+        } else {
+            if (lenis) lenis.scrollTo(contactSection, { offset: -60 });
+            else contactSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        const detailsField = document.getElementById('form-details') || document.getElementById('cf-msg');
+        if (detailsField && prefillText) {
+            const ignoredGeneric = ['servicios disponibles', 'automatizacion ia', 'caso rival fit', 'tiempos de entrega', 'tarifas y precios', 'como empezamos', 'cuales son los precios'];
+            if (!ignoredGeneric.includes(prefillText.toLowerCase()) && !detailsField.value.trim()) {
+                detailsField.value = prefillText;
+            }
+        }
+
+        const formCard = contactSection.querySelector('.vz-form-card') || contactSection;
+        if (formCard) {
+            formCard.classList.remove('rag-form-highlight');
+            void formCard.offsetWidth;
+            formCard.classList.add('rag-form-highlight');
+            setTimeout(() => formCard.classList.remove('rag-form-highlight'), 2600);
+        }
+
+        setTimeout(() => {
+            const firstEmptyInput = document.getElementById('form-name') || detailsField;
+            if (firstEmptyInput && !firstEmptyInput.value.trim()) {
+                firstEmptyInput.focus({ preventScroll: true });
+            } else if (detailsField) {
+                detailsField.focus({ preventScroll: true });
+            }
+        }, 650);
+    }
+
+    // Intercept clicks on anchor links inside chat messages (e.g. [Formulario de Contacto](#contacto))
+    if (messagesContainer) {
+        messagesContainer.addEventListener('click', (e) => {
+            const anchor = e.target.closest('a.chat-anchor-link, a[href^="#"]');
+            if (!anchor) return;
+
+            const href = anchor.getAttribute('href') || '';
+            if (href === '#contacto' || anchor.dataset.chatAction === 'scroll-contact') {
+                e.preventDefault();
+                handoffToContactForm({ prefill: lastUserQueryText });
+                return;
+            }
+
+            if (href.startsWith('#') && href.length > 1) {
+                const targetEl = document.querySelector(href);
+                if (targetEl) {
+                    e.preventDefault();
+                    if (window.innerWidth <= 900) chatbox.classList.remove('open');
+                    if (lenis) lenis.scrollTo(targetEl, { offset: -70 });
+                    else targetEl.scrollIntoView({ behavior: 'smooth' });
+                }
+            }
+        });
+    }
+
     // Handle Quick Option clicks
     if (quickOptions) {
         quickOptions.addEventListener('click', (e) => {
             const btn = e.target.closest('.opt-btn');
             if (!btn) return;
 
+            if (btn.dataset.action === 'scroll-contact') {
+                handoffToContactForm({
+                    projectType: btn.dataset.projectType || 'Página web',
+                    prefill: btn.dataset.prefill || lastUserQueryText
+                });
+                return;
+            }
+
             const url = btn.dataset.url;
             if (url) {
+                if (url.startsWith('#')) {
+                    if (url === '#contacto') {
+                        handoffToContactForm({ prefill: lastUserQueryText });
+                    } else {
+                        const targetEl = document.querySelector(url);
+                        if (targetEl) {
+                            if (window.innerWidth <= 900) chatbox.classList.remove('open');
+                            if (lenis) lenis.scrollTo(targetEl, { offset: -70 });
+                            else targetEl.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }
+                    return;
+                }
                 if (btn.dataset.external === 'true' || url.startsWith('http')) {
                     window.open(url, '_blank', 'noopener,noreferrer');
                 } else {
@@ -920,13 +1017,14 @@ function initAssistant() {
     }
 
     async function handleUserQuery(query) {
+        lastUserQueryText = query;
         addUserMessage(query);
         if (quickOptions) quickOptions.style.display = 'none';
 
         showTypingIndicator();
 
         // Calculate dynamic typing delay for realistic interaction
-        const typingDelay = Math.min(Math.max(query.length * 20, 600), 1400);
+        const typingDelay = Math.min(Math.max(query.length * 18, 480), 1150);
 
         try {
             let aiResult = null;
@@ -938,26 +1036,29 @@ function initAssistant() {
                 removeTypingIndicator();
 
                 if (aiResult) {
-                    const formattedHtml = window.jgFormatMarkdown 
-                        ? window.jgFormatMarkdown(aiResult.text) 
+                    const formattedHtml = window.jgFormatMarkdown
+                        ? window.jgFormatMarkdown(aiResult.text)
                         : aiResult.text;
 
-                    addAssistantMessage(formattedHtml, aiResult.isLeadCaptured);
+                    addAssistantMessage(formattedHtml, {
+                        isSuccess: aiResult.isLeadCaptured,
+                        isRedirect: Boolean(aiResult.guardrailTriggered || aiResult.notFoundRedirect)
+                    });
                     renderSuggestions(aiResult.suggestions || []);
 
                     if (aiResult.isLeadCaptured && typeof trackConversionEvent === 'function') {
                         trackConversionEvent('chat_lead_captured', { query });
                     }
                 } else {
-                    addAssistantMessage("Disculpa, ha ocurrido un error al procesar tu solicitud. ¿En qué más puedo ayudarte?");
+                    addAssistantMessage("Disculpa, no pude procesar esa consulta. Puedes enviarnos tu mensaje directamente en el <a href=\"#contacto\" class=\"chat-link chat-anchor-link\" data-chat-action=\"scroll-contact\">Formulario de Contacto</a>.");
                 }
             }, typingDelay);
         } catch (err) {
             console.error('[Assistant] Error:', err);
             setTimeout(() => {
                 removeTypingIndicator();
-                addAssistantMessage("Ha ocurrido un error inesperado. Puedes contactar directamente a Jesús en la sección de [Presupuesto](presupuesto.html).");
-            }, 600);
+                addAssistantMessage("Ha ocurrido un error inesperado. Puedes escribir directamente a Jesús en el <a href=\"#contacto\" class=\"chat-link chat-anchor-link\" data-chat-action=\"scroll-contact\">Formulario de Contacto</a> o en <a href=\"presupuesto.html\" class=\"chat-link\">Presupuesto</a>.");
+            }, 500);
         }
     }
 
@@ -980,9 +1081,11 @@ function initAssistant() {
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
     }
 
-    function addAssistantMessage(htmlContent, isSuccess = false) {
+    function addAssistantMessage(htmlContent, opts = {}) {
+        const isSuccess = typeof opts === 'boolean' ? opts : Boolean(opts.isSuccess);
+        const isRedirect = typeof opts === 'object' && Boolean(opts.isRedirect);
         const msgDiv = document.createElement('div');
-        msgDiv.className = `message assistant-msg${isSuccess ? ' lead-success-msg' : ''}`;
+        msgDiv.className = `message assistant-msg${isSuccess ? ' lead-success-msg' : ''}${isRedirect ? ' redirect-contact-msg' : ''}`;
         msgDiv.innerHTML = `<div class="msg-bubble">${htmlContent}</div><span class="msg-time">${getTime()}</span>`;
         messagesContainer.appendChild(msgDiv);
         messagesContainer.scrollTop = messagesContainer.scrollHeight;
@@ -1012,7 +1115,7 @@ function initAssistant() {
     function renderSuggestions(suggestions = []) {
         if (!quickOptions) return;
         quickOptions.innerHTML = '';
-        
+
         if (!suggestions || suggestions.length === 0) {
             quickOptions.style.display = 'none';
             return;
@@ -1020,18 +1123,27 @@ function initAssistant() {
 
         suggestions.forEach(opt => {
             const btn = document.createElement('button');
+            btn.type = 'button';
             btn.className = 'opt-btn';
-            if (opt.url) {
+
+            if (opt.action === 'scroll-contact') {
+                btn.classList.add('opt-btn--contact');
+                btn.dataset.action = 'scroll-contact';
+                if (opt.projectType) btn.dataset.projectType = opt.projectType;
+                if (opt.prefill) btn.dataset.prefill = opt.prefill;
+                btn.innerHTML = `<i class="fas fa-paper-plane" style="font-size:0.72em; margin-right:4px;"></i> ${opt.text}`;
+            } else if (opt.url) {
                 btn.dataset.url = opt.url;
                 if (opt.external) btn.dataset.external = 'true';
-                btn.innerHTML = `${opt.text} <i class="fas fa-arrow-up-right-from-square" style="font-size:0.7em; margin-left:4px; opacity:0.7;"></i>`;
+                const iconClass = opt.url.startsWith('#') ? 'fa-arrow-down' : 'fa-arrow-up-right-from-square';
+                btn.innerHTML = `${opt.text} <i class="fas ${iconClass}" style="font-size:0.7em; margin-left:4px; opacity:0.75;"></i>`;
             } else {
                 btn.dataset.query = opt.query || opt.text;
                 btn.textContent = opt.text;
             }
             quickOptions.appendChild(btn);
         });
-        
+
         quickOptions.style.display = 'flex';
         messagesContainer.appendChild(quickOptions);
         messagesContainer.scrollTop = messagesContainer.scrollHeight;

@@ -1,0 +1,552 @@
+/* ═══════════════════════════════════════════════════════════════════════
+   JGStudio — Client Private Portal (portal-client.css v3)
+   Elevated Dark Studio Cards · Crisp Surfaces · Subtle Craft (No Clutter)
+   ═══════════════════════════════════════════════════════════════════════ */
+
+:root {
+    --cl-bg: #070708;
+    --cl-surface: #0e0e11;
+    --cl-surface-hi: #141418;
+    --cl-border: rgba(255, 255, 255, 0.08);
+    --cl-border-strong: rgba(255, 255, 255, 0.16);
+    --cl-accent: #D63031;
+    --cl-accent-bright: #ff4d4f;
+    --cl-green: #34d399;
+    --cl-green-dim: rgba(52, 211, 153, 0.12);
+    --cl-amber: #f59e0b;
+}
+
+body {
+    background-color: var(--cl-bg);
+    background-image: radial-gradient(ellipse 900px 380px at 80% -10%, rgba(214, 48, 49, 0.07) 0%, transparent 65%);
+    background-attachment: fixed;
+}
+
+/* ── Glass Top Header ── */
+.v2-header {
+    height: 60px;
+    padding: 0 28px;
+    background: rgba(7, 7, 8, 0.86);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--cl-border);
+}
+
+.cl-brand-wrap {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.cl-brand-sep {
+    width: 1px;
+    height: 18px;
+    background: var(--cl-border-strong);
+}
+
+.cl-portal-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    font-family: var(--f-m);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--cl-green);
+    white-space: nowrap;
+}
+
+.cl-portal-badge i {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--cl-green);
+}
+
+.cl-portal-badge.ceo-preview {
+    background: rgba(245, 158, 11, 0.10);
+    border-color: rgba(245, 158, 11, 0.30);
+    color: var(--cl-amber);
+}
+
+.cl-portal-badge.ceo-preview i {
+    background: var(--cl-amber);
+}
+
+.v2-logout {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: 1px solid var(--cl-border);
+    background: rgba(255, 255, 255, 0.02);
+    font-size: 12px;
+    transition: all 0.2s var(--ease);
+}
+
+.v2-logout:hover {
+    border-color: rgba(214, 48, 49, 0.45);
+    background: rgba(214, 48, 49, 0.08);
+    color: var(--cl-accent-bright);
+}
+
+/* ── Main Container ── */
+.v2-main {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 26px 28px 56px;
+    display: grid;
+    gap: 16px;
+}
+
+.v2-card,
+.cl-card {
+    background: var(--cl-surface);
+    border: 1px solid var(--cl-border);
+    border-radius: 16px;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.035), 0 16px 40px -28px rgba(0, 0, 0, 0.9);
+}
+
+/* ── 1. Project Hero & Ascending Delivery Ladder ── */
+.v2-project {
+    padding: 26px 28px;
+    display: grid;
+    grid-template-columns: minmax(0, 320px) minmax(0, 1fr);
+    gap: 34px;
+    align-items: stretch;
+}
+
+.v2-project-id {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.cl-hero-left {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.cl-kicker {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    font-family: var(--f-m);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gray);
+}
+
+.cl-kicker span {
+    color: var(--cl-accent-bright);
+}
+
+.v2-title {
+    font-family: var(--f-d);
+    font-weight: 800;
+    font-size: clamp(1.9rem, 3vw, 2.5rem);
+    line-height: 1.04;
+    letter-spacing: -0.035em;
+    margin-top: 8px;
+    color: var(--cream);
+}
+
+.v2-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin-top: 14px;
+    padding: 7px 13px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid var(--cl-border-strong);
+    font: 500 11.5px/1 var(--f-m);
+    color: var(--cream);
+    text-decoration: none;
+    transition: all 0.2s var(--ease);
+}
+
+.v2-link:hover {
+    background: var(--cream);
+    border-color: var(--cream);
+    color: #080808;
+}
+
+.v2-state {
+    margin-top: auto;
+    padding-top: 20px;
+    display: flex;
+    align-items: flex-end;
+    gap: 16px;
+}
+
+.v2-pct {
+    font-size: 2.85rem;
+    letter-spacing: -1.8px;
+    line-height: 0.9;
+}
+
+.v2-phase-v {
+    font-size: 1rem;
+    margin-top: 4px;
+    color: var(--cream);
+}
+
+.cl-progress-track {
+    margin-top: 14px;
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    overflow: hidden;
+}
+
+.cl-progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: var(--cl-accent);
+    transition: width 0.6s var(--ease);
+}
+
+.cl-progress-fill.done {
+    background: var(--cl-green);
+}
+
+/* Delivery Roadmap — clean, NO inner nested box */
+.v2-route {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    padding-left: 32px;
+    border-left: 1px solid var(--cl-border);
+}
+
+.v2-route-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.v2-route-head span:last-child {
+    font-family: var(--f-m);
+    font-size: 11px;
+    color: var(--cream);
+}
+
+.v2-steps {
+    gap: 8px;
+}
+
+.v2-step-bar {
+    border-radius: 6px 6px 2px 2px;
+}
+
+.v2-step.done .v2-step-bar {
+    background: rgba(52, 211, 153, 0.11);
+    border: 1px solid rgba(52, 211, 153, 0.18);
+    border-top: 2px solid var(--cl-green);
+}
+
+.v2-step.active .v2-step-bar {
+    background: var(--cl-accent);
+    border: 0;
+}
+
+/* ── 2. Performance & Billing Bento (Clean, zero nested boxes) ── */
+.cl-bento {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.35fr);
+    gap: 16px;
+}
+
+.cl-card {
+    padding: 22px 24px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 18px;
+}
+
+.cl-card-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.cl-card-tag {
+    font-family: var(--f-m);
+    font-size: 10.5px;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    color: var(--gray);
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.cl-card-tag i {
+    color: var(--cl-accent-bright);
+    font-size: 11px;
+}
+
+.cl-conv-chip {
+    font-family: var(--f-m);
+    font-size: 10.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--cl-border);
+    color: var(--cream);
+}
+
+.cl-metrics-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+}
+
+.cl-metric-box {
+    padding: 4px 18px 4px 0;
+}
+
+.cl-metric-box + .cl-metric-box {
+    padding: 4px 0 4px 20px;
+    border-left: 1px solid var(--cl-border);
+}
+
+.cl-metric-box .v2-num {
+    margin-top: 8px;
+    font-size: 2.4rem;
+}
+
+/* Billing Card */
+.cl-bill-card .v2-pill {
+    padding: 4px 10px;
+    border-radius: 6px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid var(--cl-border);
+    font-size: 10.5px;
+    letter-spacing: 0.05em;
+}
+
+.cl-bill-card .v2-pill.paid {
+    background: var(--cl-green-dim);
+    border-color: rgba(52, 211, 153, 0.28);
+}
+
+.cl-bill-card .v2-pill.pending {
+    background: rgba(214, 48, 49, 0.12);
+    border-color: rgba(214, 48, 49, 0.34);
+}
+
+.cl-bill-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.cl-bill-main .v2-amount {
+    font-size: 2.5rem;
+}
+
+.v2-pay {
+    height: 40px;
+    padding: 0 18px;
+    border-radius: 9px;
+    background: var(--cl-accent);
+    border: 1px solid rgba(255, 92, 92, 0.35);
+    color: #fff;
+    font-size: 12.5px;
+    font-weight: 700;
+    transition: background 0.2s, transform 0.2s;
+}
+
+.v2-pay:hover {
+    background: #be2627;
+    transform: translateY(-1px);
+}
+
+.cl-bill-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    font-size: 12px;
+    color: var(--gray);
+}
+
+.cl-stripe-trust {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--f-m);
+    font-size: 10.5px;
+    color: var(--gray);
+}
+
+.cl-stripe-trust i {
+    color: var(--cl-green);
+}
+
+.cl-receipts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 255, 255, 0.055);
+}
+
+.cl-receipt-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 10px;
+    border-radius: 7px;
+    background: rgba(52, 211, 153, 0.08);
+    border: 1px solid rgba(52, 211, 153, 0.22);
+    color: var(--cream);
+    font-family: var(--f-m);
+    font-size: 10.5px;
+    text-decoration: none;
+}
+
+/* ── 3. Chat & Tareas Workspace ── */
+.v2-chat {
+    padding: 20px 24px 22px;
+}
+
+.v2-chat-head {
+    padding-bottom: 14px;
+    margin-bottom: 14px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.v2-live {
+    padding: 5px 10px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--cl-border);
+    color: var(--cream);
+}
+
+.chat-messages {
+    height: 230px;
+    padding: 4px 8px 4px 0;
+}
+
+.msg-client {
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.msg-ceo {
+    background: rgba(214, 48, 49, 0.14);
+    border: 1px solid rgba(214, 48, 49, 0.24);
+}
+
+.chat-input {
+    height: 42px;
+    border-radius: 10px;
+    background: var(--cl-bg);
+    border: 1px solid var(--cl-border-strong);
+}
+
+.chat-send {
+    width: 42px;
+    height: 42px;
+    border-radius: 10px;
+}
+
+/* ── Subtle Studio Footer ── */
+.cl-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 4px 2px 0;
+    font-family: var(--f-m);
+    font-size: 10.5px;
+    color: var(--muted);
+}
+
+/* ── Responsive ── */
+@media (max-width: 900px) {
+    .v2-project {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+    .v2-route {
+        padding-left: 0;
+        padding-top: 20px;
+        border-left: 0;
+        border-top: 1px solid var(--cl-border);
+    }
+    .cl-bento {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .v2-header {
+        padding: 0 16px;
+    }
+    .cl-brand-sep,
+    .cl-portal-badge {
+        display: none;
+    }
+    .v2-main {
+        padding: 16px 14px 40px;
+        gap: 14px;
+    }
+    .v2-project {
+        padding: 20px 18px;
+    }
+    .v2-steps {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        row-gap: 12px;
+    }
+    .v2-step-bar {
+        height: 26px;
+    }
+    .cl-card {
+        padding: 18px;
+    }
+    .cl-metric-box .v2-num {
+        font-size: 2rem;
+    }
+    .cl-bill-main {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+    .v2-pay {
+        width: 100%;
+        justify-content: center;
+    }
+    .v2-chat {
+        padding: 16px 16px 20px;
+    }
+    .cl-footer {
+        justify-content: center;
+        text-align: center;
+    }
+}

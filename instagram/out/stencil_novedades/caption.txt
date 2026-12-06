@@ -1,0 +1,17 @@
+Lo nuevo en la web de Stencil2 👇
+
+Es la tienda de gafas de sol que construimos, y esto es lo que ya se ve:
+
+1️⃣ Catálogo: cada modelo muestra el precio, lo que te ahorras (17 %) y que el envío es gratis.
+2️⃣ Editorial: una sección con las gafas puestas y acceso directo a cada modelo.
+3️⃣ Calidad: los materiales y los datos del producto a la vista, para quien no puede tocarlas.
+
+Una tienda online que se explica sola quita dudas antes de que frenen la compra.
+
+💬 Comenta TIENDA y te digo qué mejoraría primero en la tuya.
+
+Míralo en vivo: stencil-2.vercel.app
+
+Tu negocio necesita más que una página web. → jgstudio.dev
+
+#ecommerce #tiendaonline #gafasdesol #disenoweb #paginaweb #negociosdigitales #pymes #emprendedores #ventasonline #emprendimiento

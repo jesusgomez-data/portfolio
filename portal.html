@@ -12,82 +12,111 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <link rel="stylesheet" href="portal-v2.css?v=3">
+    <link rel="stylesheet" href="portal-client.css?v=3">
     <link rel="stylesheet" href="tareas.css?v=2">
 </head>
 <body>
 
     <header class="v2-header">
-        <img class="v2-logo" src="img/logo_jgs_oficial.png" alt="JGStudio">
+        <div class="cl-brand-wrap">
+            <img class="v2-logo" src="img/logo_jgs_oficial.png" alt="JGStudio">
+            <span class="cl-brand-sep" aria-hidden="true"></span>
+            <span class="cl-portal-badge" id="portalBadge"><i></i> Portal Privado</span>
+        </div>
         <div class="v2-user">
             <span class="v2-email" id="userEmail">Cargando...</span>
-            <a href="#" class="v2-logout" onclick="logout(event)"><i class="fas fa-sign-out-alt"></i> Salir</a>
+            <a href="#" class="v2-logout" onclick="logout(event)"><i class="fas fa-power-off"></i> Salir</a>
         </div>
     </header>
 
     <main class="v2-main">
 
-        <!-- 1. PROYECTO Y ESCALERA DE FASES -->
+        <!-- 1. PROYECTO Y HOJA DE RUTA -->
         <section class="v2-card v2-project v2-rise">
             <div class="v2-project-id">
-                <span class="v2-label">Tu proyecto</span>
-                <h1 class="v2-title" id="projectName">Iniciando...</h1>
-                <a id="projectUrlBtn" class="v2-link" href="#" target="_blank" rel="noopener" hidden>
-                    Visitar sitio <i class="fas fa-arrow-right"></i>
-                </a>
+                <div class="cl-hero-left">
+                    <div class="cl-kicker"><span>01 //</span> PROYECTO EN VIVO</div>
+                    <h1 class="v2-title" id="projectName">Iniciando...</h1>
+                    <a id="projectUrlBtn" class="v2-link" href="#" target="_blank" rel="noopener" hidden>
+                        Visitar sitio web <i class="fas fa-arrow-up-right-from-square" style="font-size:10px;"></i>
+                    </a>
+                </div>
                 <div class="v2-state">
                     <div class="v2-pct" id="progressBox" role="progressbar" aria-label="Avance del proyecto" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span id="progressText" data-v="">0</span><sup>%</sup></div>
                     <div class="v2-phase">
-                        <span class="v2-label">Fase actual</span>
+                        <span class="v2-label">Fase</span>
                         <strong class="v2-phase-v" id="phaseText">--</strong>
                     </div>
+                </div>
+                <div class="cl-progress-track" aria-hidden="true">
+                    <div class="cl-progress-fill" id="progressFill" style="width: 0%;"></div>
                 </div>
             </div>
 
             <div class="v2-route">
                 <div class="v2-route-head">
-                    <span class="v2-label">Ruta del proyecto</span>
-                    <span id="stagesSummary"></span>
+                    <span class="v2-label">Hoja de ruta de entrega</span>
+                    <span id="stagesSummary">0 de 6 fases listas</span>
                 </div>
                 <ol class="v2-steps" id="stagesList"></ol>
             </div>
         </section>
 
-        <!-- 2. VISITAS · LEADS · PAGO -->
-        <section class="v2-card v2-strip v2-rise v2-rise-2">
-            <div class="v2-cell">
-                <span class="v2-label">Visitas</span>
-                <span class="v2-num" id="statVisits" data-v="">--</span>
-                <p class="v2-hint">Registradas en tu web</p>
-            </div>
-            <div class="v2-cell">
-                <span class="v2-label">Leads</span>
-                <span class="v2-num" id="statLeads" data-v="">--</span>
-                <p class="v2-hint">Contactos captados</p>
-            </div>
-            <div class="v2-cell v2-bill">
-                <div class="v2-bill-head">
-                    <span class="v2-label">Mantenimiento · <span id="billMonth"></span></span>
-                    <span class="v2-pill" id="finStatusBadge"><i></i><span id="finStatusText">Cargando</span></span>
+        <!-- 2. RENDIMIENTO Y FACTURACIÓN (BENTO ASIMÉTRICO) -->
+        <section class="cl-bento v2-rise v2-rise-2" aria-label="Rendimiento y facturación">
+            <!-- Rendimiento Web -->
+            <div class="cl-card">
+                <div class="cl-card-head">
+                    <span class="cl-card-tag"><i class="fas fa-chart-line"></i> Rendimiento web</span>
+                    <span class="cl-conv-chip" id="clientConvChip">0.0% conversión</span>
                 </div>
-                <div class="v2-bill-body">
-                    <div class="v2-amount" id="finAmount">$0 <span>/mes</span></div>
-                    <div class="v2-bill-side">
-                        <p id="finDesc"></p>
-                        <button id="payBtn" class="v2-pay" type="button" hidden onclick="showPayNote()">
-                            <i class="fas fa-credit-card"></i> Pagar este mes
-                        </button>
-                        <p id="payNote" class="v2-note" hidden>El pago en línea aún no está activo. Escríbeme por el chat y te envío los datos.</p>
+                <div class="cl-metrics-grid">
+                    <div class="cl-metric-box">
+                        <span class="v2-label">Visitas</span>
+                        <span class="v2-num" id="statVisits" data-v="">--</span>
+                        <p class="v2-hint">Registradas en tu web</p>
+                    </div>
+                    <div class="cl-metric-box">
+                        <span class="v2-label">Leads</span>
+                        <span class="v2-num" id="statLeads" data-v="">--</span>
+                        <p class="v2-hint">Contactos captados</p>
                     </div>
                 </div>
             </div>
+
+            <!-- Facturación y Pago Stripe -->
+            <div class="cl-card cl-bill-card" id="billCard" data-status="none">
+                <div class="cl-card-head">
+                    <span class="cl-card-tag"><i class="fas fa-shield-alt"></i> Mantenimiento · <span id="billMonth"></span></span>
+                    <span class="v2-pill" id="finStatusBadge"><i></i><span id="finStatusText">Cargando</span></span>
+                </div>
+
+                <div class="cl-bill-main">
+                    <div class="v2-amount" id="finAmount">$0 <span>/mes</span></div>
+                    <div class="cl-bill-cta-wrap">
+                        <button id="payBtn" class="v2-pay" type="button" hidden onclick="startStripePayment()">
+                            <i class="fas fa-lock"></i> Pagar este mes
+                        </button>
+                    </div>
+                </div>
+
+                <p id="payNote" class="v2-note" hidden></p>
+
+                <div class="cl-bill-foot">
+                    <span id="finDesc">Consultando estado de tu suscripción...</span>
+                    <span class="cl-stripe-trust"><i class="fas fa-lock"></i> Pago seguro con Stripe</span>
+                </div>
+
+                <div class="cl-receipts" id="receiptsList" hidden></div>
+            </div>
         </section>
 
-        <!-- 3. CHAT Y TAREAS -->
+        <!-- 3. CHAT DIRECTO Y TAREAS -->
         <section class="v2-card v2-chat tk-scope v2-rise v2-rise-3">
             <div class="v2-chat-head">
                 <div class="tk-tabs" role="tablist">
-                    <button type="button" class="tk-tab active" data-tab="chat" onclick="tkTab(this)">Chat</button>
-                    <button type="button" class="tk-tab" data-tab="tasks" onclick="tkTab(this)">Tareas <span class="tk-count" data-tk-count hidden></span></button>
+                    <button type="button" class="tk-tab active" data-tab="chat" onclick="tkTab(this)"><i class="far fa-comment-alt" style="margin-right:6px;"></i>Chat directo</button>
+                    <button type="button" class="tk-tab" data-tab="tasks" onclick="tkTab(this)"><i class="fas fa-list-check" style="margin-right:6px;"></i>Tareas <span class="tk-count" data-tk-count hidden></span></button>
                 </div>
                 <span class="v2-live"><i></i> Soporte directo · Jesús Gómez</span>
             </div>
@@ -100,13 +129,18 @@
             </div>
 
             <form class="chat-input-area" id="clientChatForm" onsubmit="handleSendClientMsg(event)">
-                <input type="text" id="clientChatIn" class="chat-input" placeholder="Escribe tu consulta al CEO (Enter para enviar)..." autocomplete="off">
+                <input type="text" id="clientChatIn" class="chat-input" placeholder="Escribe tu consulta directamente a Jesús (Enter para enviar)..." autocomplete="off">
                 <button type="submit" class="chat-send" id="clientChatSendBtn" title="Enviar" aria-label="Enviar"><i class="fas fa-paper-plane"></i></button>
             </form>
             </div>
 
             <div data-pane="tasks" id="tasksPane" hidden></div>
         </section>
+
+        <footer class="cl-footer">
+            <span>JGStudio · Espacio Privado de Cliente</span>
+            <span>Sincronización en tiempo real activa</span>
+        </footer>
 
     </main>
 
@@ -142,6 +176,11 @@
 
             if (role === 'admin' && viewAs) {
                 email = viewAs; // CEO is viewing this client's portal
+                const badge = document.getElementById('portalBadge');
+                if (badge) {
+                    badge.classList.add('ceo-preview');
+                    badge.innerHTML = '<i></i> Vista previa CEO';
+                }
             }
 
             document.getElementById('userEmail').textContent = email;
@@ -157,9 +196,30 @@
                 }
 
                 window.currentProjectId = project.id;
+                window.currentProject = project;
                 loadClientChat(project.id);
+                loadClientReceipts(project.id);
                 TareasUI.mount(document.getElementById('tasksPane'), project.id, role === 'admin' && viewAs ? 'admin' : 'client');
                 renderProject(project, true);
+
+                // Mostrar confirmación si el cliente vuelve de Stripe Checkout
+                const payResult = new URLSearchParams(window.location.search).get('payment');
+                if (payResult === 'success') {
+                    const note = document.getElementById('payNote');
+                    if (note) {
+                        note.style.color = '#34d399';
+                        note.textContent = '¡Pago completado con Stripe! Tu estado se actualizará en unos segundos.';
+                        note.hidden = false;
+                    }
+                    window.history.replaceState({}, '', window.location.pathname + (viewAs ? '?viewAs=' + encodeURIComponent(viewAs) : ''));
+                } else if (payResult === 'cancelled') {
+                    const note = document.getElementById('payNote');
+                    if (note) {
+                        note.textContent = 'Pago cancelado. Puedes intentarlo nuevamente cuando quieras.';
+                        note.hidden = false;
+                    }
+                    window.history.replaceState({}, '', window.location.pathname + (viewAs ? '?viewAs=' + encodeURIComponent(viewAs) : ''));
+                }
 
                 // Tiempo real: cualquier cambio del proyecto se refleja al instante
                 subscribeToProject(project.id, (updated) => {
@@ -202,6 +262,13 @@
             }
             if (p.visitas !== undefined) setMetric('statVisits', p.visitas);
             if (p.leads !== undefined) setMetric('statLeads', p.leads);
+            if (p.visitas !== undefined || p.leads !== undefined) {
+                const v = parseInt(p.visitas !== undefined ? p.visitas : document.getElementById('statVisits').dataset.v, 10) || 0;
+                const l = parseInt(p.leads !== undefined ? p.leads : document.getElementById('statLeads').dataset.v, 10) || 0;
+                const conv = v > 0 ? ((l / v) * 100).toFixed(1) : '0.0';
+                const convEl = document.getElementById('clientConvChip');
+                if (convEl) convEl.textContent = conv + '% conversión';
+            }
             if (p.mantenimiento !== undefined || p.monto_mantenimiento !== undefined) renderBilling(p);
         }
 
@@ -249,6 +316,12 @@
             box.setAttribute('aria-valuenow', v);
             box.classList.toggle('done', v >= 100);
 
+            const fill = document.getElementById('progressFill');
+            if (fill) {
+                fill.style.width = v + '%';
+                fill.classList.toggle('done', v >= 100);
+            }
+
             if (isNaN(prev)) animateValue('progressText', 0, v, 1500);
             else if (prev !== v) animateValue('progressText', prev, v, 900);
             txt.dataset.v = v;
@@ -276,37 +349,104 @@
         }
 
         function renderBilling(p) {
+            const card = document.getElementById('billCard');
             const badge = document.getElementById('finStatusBadge');
             const badgeText = document.getElementById('finStatusText');
             const desc = document.getElementById('finDesc');
             const payBtn = document.getElementById('payBtn');
-            const note = document.getElementById('payNote');
             const monto = Number(p.monto_mantenimiento) || 0;
 
-            document.getElementById('finAmount').innerHTML = '$' + monto + ' <span>/mes</span>';
-
-            note.hidden = true;
+            document.getElementById('finAmount').innerHTML = '$' + monto.toLocaleString('es-ES') + ' <span>/mes</span>';
+            if (card) card.dataset.status = p.mantenimiento || 'none';
 
             if (p.mantenimiento === 'paid') {
                 badge.className = 'v2-pill paid';
                 badgeText.textContent = 'Al día';
-                desc.textContent = 'Pago de este mes recibido.';
+                desc.textContent = 'Pago de este mes recibido. Gracias por tu puntualidad.';
                 payBtn.hidden = true;
             } else if (p.mantenimiento === 'pending') {
                 badge.className = 'v2-pill pending';
                 badgeText.textContent = 'Pago pendiente';
-                desc.textContent = 'Pago de este mes pendiente.';
+                desc.textContent = 'Cuota mensual lista para abonar online.';
                 payBtn.hidden = false;
             } else {
                 badge.className = 'v2-pill none';
                 badgeText.textContent = 'Sin mantenimiento';
-                desc.textContent = 'Sin plan de soporte activo.';
+                desc.textContent = 'Sin plan de mantenimiento mensual activo.';
                 payBtn.hidden = true;
             }
         }
 
-        function showPayNote() {
-            document.getElementById('payNote').hidden = false;
+        async function loadClientReceipts(projectId) {
+            const box = document.getElementById('receiptsList');
+            if (!box || !supabaseClient) return;
+            try {
+                const { data, error } = await supabaseClient
+                    .from('pagos')
+                    .select('periodo, monto, receipt_url')
+                    .eq('proyecto_id', projectId)
+                    .eq('estado', 'paid')
+                    .order('paid_at', { ascending: false })
+                    .limit(4);
+                if (error || !data || data.length === 0) return;
+
+                box.innerHTML = data.map(r => r.receipt_url
+                    ? `<a class="cl-receipt-chip" href="${r.receipt_url}" target="_blank" rel="noopener"><i class="fas fa-receipt"></i> ${escapeHtml(r.periodo)} · $${Number(r.monto)} ↗</a>`
+                    : `<span class="cl-receipt-chip"><i class="fas fa-check"></i> ${escapeHtml(r.periodo)} · $${Number(r.monto)}</span>`
+                ).join('');
+                box.hidden = false;
+            } catch (e) {}
+        }
+
+        async function startStripePayment() {
+            const btn = document.getElementById('payBtn');
+            const note = document.getElementById('payNote');
+            const p = window.currentProject || {};
+            if (note) { note.hidden = true; note.style.color = ''; }
+
+            // 1) Si el proyecto tiene un Stripe Payment Link directo configurado, abrirlo con client_reference_id
+            if (p.stripe_payment_link && /^https:\/\/buy\.stripe\.com\//i.test(p.stripe_payment_link)) {
+                const sep = p.stripe_payment_link.includes('?') ? '&' : '?';
+                window.location.href = `${p.stripe_payment_link}${sep}client_reference_id=${encodeURIComponent(p.id)}`;
+                return;
+            }
+
+            // 2) Flujo principal: Stripe Checkout dinámico vía Vercel Serverless (/api/create-checkout)
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Conectando con Stripe...';
+            }
+
+            try {
+                const { data: sess } = await supabaseClient.auth.getSession();
+                const token = sess?.session?.access_token;
+                if (!token) throw new Error('Sesión expirada. Vuelve a iniciar sesión para pagar.');
+
+                const resp = await fetch('/api/create-checkout', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify({ projectId: window.currentProjectId })
+                });
+
+                const data = await resp.json().catch(() => ({}));
+                if (!resp.ok || !data.url) {
+                    throw new Error(data.error || 'La pasarela Stripe aún no está activa. Escríbeme por el chat y te envío el enlace.');
+                }
+
+                window.location.href = data.url;
+            } catch (err) {
+                if (note) {
+                    note.textContent = err.message || 'No se pudo iniciar el pago. Escríbeme por el chat.';
+                    note.hidden = false;
+                }
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = '<i class="fas fa-credit-card"></i> Pagar este mes';
+                }
+            }
         }
 
         function escapeHtml(text) {

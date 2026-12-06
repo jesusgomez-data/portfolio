@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>JGStudio — Carrusel 3 señales de que tu web no te trae clientes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --f-d:'Archivo',sans-serif; --f-s:'Fraunces',serif; --f-m:'JetBrains Mono',monospace; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px;align-items:flex-start}
+
+/* Paletas del carrusel (solo dos): P2 Papel (portada y cierre) y P4 Grafito (interior) */
+.p2{--bg:#F0ECE5;--fg:#080808;--em:#B3262A;--r:#D63031;--line:rgba(8,8,8,.18);--dim:rgba(8,8,8,.6);--card:rgba(8,8,8,.045)}
+.p4{--bg:#161616;--fg:#F0ECE5;--em:#E84446;--r:#D63031;--line:rgba(240,236,229,.16);--dim:rgba(240,236,229,.6);--card:rgba(240,236,229,.04)}
+.p4.post{background:radial-gradient(circle at 80% 0%,rgba(214,48,49,.18),transparent 55%),#161616}
+
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;padding:72px;display:flex;flex-direction:column;
+  font-family:var(--f-d);background:var(--bg);color:var(--fg)}
+.top,.bot{display:flex;justify-content:space-between;align-items:center;flex:none;
+  font-family:var(--f-m);font-size:19px;letter-spacing:.14em;text-transform:uppercase}
+.top{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.top b{font-weight:500;color:var(--em)}
+.bot{padding-top:22px;border-top:1px solid var(--line);color:var(--dim)}
+.logo{height:60px;display:block}
+.body{flex:1;min-height:0;display:flex;flex-direction:column}
+
+.kicker{font-family:var(--f-m);font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--em);margin-top:44px}
+.h{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.86;font-size:150px;margin-top:30px}
+.h span{display:block;white-space:nowrap}
+.h .it{font-family:var(--f-s);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.03em;font-stretch:100%;color:var(--fg)}
+.h .r{color:var(--r)}
+.p{font-size:31px;line-height:1.36;margin-top:34px;max-width:820px}
+
+/* Portada: ventana de navegador con una web genérica */
+.win{margin-top:auto;margin-bottom:34px;border:1.5px solid rgba(8,8,8,.3);border-radius:20px;background:#fff;overflow:hidden;
+  box-shadow:0 22px 50px rgba(8,8,8,.16);position:relative}
+.win .bar{display:flex;align-items:center;gap:10px;padding:16px 22px;background:#E9E4DB;border-bottom:1px solid rgba(8,8,8,.12)}
+.win .bar i{width:14px;height:14px;border-radius:50%;background:rgba(8,8,8,.22)}
+.win .bar span{margin-left:14px;flex:1;background:#fff;border-radius:999px;padding:7px 20px;font-family:var(--f-m);font-size:17px;color:rgba(8,8,8,.5)}
+.win .nav{display:flex;gap:26px;padding:20px 32px;border-bottom:1px solid rgba(8,8,8,.08)}
+.win .nav b{height:12px;width:78px;border-radius:6px;background:rgba(8,8,8,.14)}
+.win .nav b:first-child{width:120px;background:rgba(8,8,8,.3)}
+.win .hero{padding:34px 32px 26px;display:grid;grid-template-columns:1.1fr 1fr;gap:32px;align-items:center}
+.win .hero h4{font-family:var(--f-d);font-weight:800;font-size:44px;line-height:1.05;color:#2a2a2a;letter-spacing:-.01em}
+.win .hero .ln{height:12px;border-radius:6px;background:rgba(8,8,8,.12);margin-top:14px}
+.win .hero .ln.s{width:70%}
+.win .pic{height:190px;border-radius:12px;background:repeating-linear-gradient(135deg,#E5E0D7 0 14px,#EEE9E0 14px 28px)}
+.win .foot{padding:16px 32px 20px;border-top:1px solid rgba(8,8,8,.08);display:flex;justify-content:space-between;font-family:var(--f-m);font-size:15px;color:rgba(8,8,8,.35)}
+.mk{position:absolute;display:flex;align-items:center;gap:12px;background:var(--r);color:#fff;border-radius:999px;padding:8px 22px 8px 8px;
+  font-family:var(--f-m);font-size:18px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 20px rgba(214,48,49,.35)}
+.mk i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--r);font-weight:800;font-size:19px}
+
+/* Señales (interior) */
+.sig{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.88;font-size:120px;margin-top:26px}
+.sig span{display:block;white-space:nowrap}
+.sig em{font-style:normal;color:var(--em)}
+.why{font-size:31px;line-height:1.38;margin-top:34px;max-width:860px}
+.num{margin-top:auto;margin-bottom:10px;font-weight:900;font-stretch:62%;font-size:330px;line-height:.78;color:transparent;-webkit-text-stroke:3px rgba(240,236,229,.2);letter-spacing:-.02em}
+.test{margin-top:0;margin-bottom:34px;padding:30px 34px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.test .label{font-family:var(--f-m);font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:var(--em);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.test .label::before{content:"";width:34px;height:2px;background:currentColor}
+.test p{font-size:31px;line-height:1.34;font-weight:500}
+.test p + p{margin-top:14px;color:var(--dim);font-weight:400;font-size:27px}
+
+/* Prueba de 3 minutos */
+.chk{display:flex;flex-direction:column;gap:24px;margin-top:44px}
+.chk .row{display:grid;grid-template-columns:62px 1fr;gap:24px;align-items:center;padding:36px 30px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.chk .box{width:62px;height:62px;border-radius:14px;border:3px solid var(--em)}
+.chk b{display:block;font-size:34px;font-weight:800;letter-spacing:-.01em;line-height:1.12}
+.chk span{display:block;font-size:25px;color:var(--dim);margin-top:6px;line-height:1.3}
+.note{margin-top:auto;margin-bottom:34px;font-family:var(--f-s);font-style:italic;font-size:42px;line-height:1.2}
+.note em{color:var(--em)}
+
+/* Cierre */
+.cta{margin-top:auto;margin-bottom:34px;display:flex;flex-direction:column;gap:18px}
+.cta .row{display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:center;padding:24px 28px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.cta .row i{font-style:normal;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--r);color:#fff;font-size:30px;font-weight:800}
+.cta .row b{display:block;font-size:34px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.cta .row span{display:block;font-size:24px;color:var(--dim);margin-top:6px;line-height:1.3}
+.url{margin-bottom:26px;font-family:var(--f-m);font-size:20px;letter-spacing:.14em;text-transform:uppercase}
+.url b{color:var(--em);font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- 01 · Portada (P2 Papel · L3 Producto) -->
+<section class="post p2" id="s01">
+  <header class="top"><span>JGStudio · Diagnóstico web</span><span>Negocio digital</span><b>01 / 06</b></header>
+  <div class="body">
+    <div class="kicker">Revisa tu web</div>
+    <h1 class="h">
+      <span>3 señales</span>
+      <span class="it">de que tu web</span>
+      <span class="r" style="margin-top:26px">no vende.</span>
+    </h1>
+    <div class="win">
+      <div class="bar"><i></i><i></i><i></i><span>tunegocio.com</span></div>
+      <div class="nav"><b></b><b></b><b></b><b></b></div>
+      <div class="hero">
+        <div>
+          <h4>Bienvenidos a nuestra web</h4>
+          <div class="ln"></div><div class="ln"></div><div class="ln s"></div>
+        </div>
+        <div class="pic"></div>
+      </div>
+      <div class="foot"><span>© tu negocio</span><span>contacto</span></div>
+      <div class="mk" style="left:330px;top:92px"><i>1</i>¿Qué vendes?</div>
+      <div class="mk" style="right:28px;bottom:14px"><i>2</i>¿Dónde escribo?</div>
+      <div class="mk" style="right:30px;top:140px"><i>3</i>Carga lenta</div>
+    </div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_light.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 02 · Señal 1 -->
+<section class="post p4" id="s02">
+  <header class="top"><span>JGStudio · Diagnóstico web</span><span>Señal 01</span><b>02 / 06</b></header>
+  <div class="body">
+    <div class="kicker">Señal 01 · Mensaje</div>
+    <h2 class="sig">
+      <span>No se entiende</span>
+      <span><em>qué haces.</em></span>
+    </h2>
+    <p class="why">Si quien entra tiene que adivinar qué vendes y para quién, se va. Una web que no se entiende rápido no convence a nadie.</p>
+    <div class="num">01</div>
+    <div class="test">
+      <div class="label">La prueba</div>
+      <p>Enséñasela 5 segundos a alguien que no te conoce.</p>
+      <p>Si no sabe decirte qué vendes, ya tienes la respuesta.</p>
+    </div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_dark.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 03 · Señal 2 -->
+<section class="post p4" id="s03">
+  <header class="top"><span>JGStudio · Diagnóstico web</span><span>Señal 02</span><b>03 / 06</b></header>
+  <div class="body">
+    <div class="kicker">Señal 02 · Contacto</div>
+    <h2 class="sig">
+      <span>Escribirte</span>
+      <span><em>cuesta esfuerzo.</em></span>
+    </h2>
+    <p class="why">Quien quiere comprar tiene prisa. Si tiene que buscar el botón, rellenar un formulario largo o copiar un número, lo deja para luego. Y luego no llega.</p>
+    <div class="num">02</div>
+    <div class="test">
+      <div class="label">La prueba</div>
+      <p>Cuenta los toques desde que abres tu web hasta que puedes escribirte.</p>
+      <p>Si necesitas buscar el botón, tu cliente también.</p>
+    </div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_dark.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 04 · Señal 3 -->
+<section class="post p4" id="s04">
+  <header class="top"><span>JGStudio · Diagnóstico web</span><span>Señal 03</span><b>04 / 06</b></header>
+  <div class="body">
+    <div class="kicker">Señal 03 · Móvil</div>
+    <h2 class="sig">
+      <span>En el móvil</span>
+      <span><em>se ve mal o tarda.</em></span>
+    </h2>
+    <p class="why">La mayoría de la gente te encuentra desde el teléfono, con datos y con prisa. Si tarda en abrir o hay que hacer zoom, cierra la pestaña.</p>
+    <div class="num">03</div>
+    <div class="test">
+      <div class="label">La prueba</div>
+      <p>Ábrela en tu móvil con datos, sin wifi.</p>
+      <p>Si te desesperas tú, tu cliente ya se fue.</p>
+    </div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_dark.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 05 · Prueba de 3 minutos -->
+<section class="post p4" id="s05">
+  <header class="top"><span>JGStudio · Diagnóstico web</span><span>Hazlo hoy</span><b>05 / 06</b></header>
+  <div class="body">
+    <div class="kicker">Tu diagnóstico en 3 minutos</div>
+    <h2 class="sig" style="font-size:124px">
+      <span>Haz esta</span>
+      <span><em>prueba hoy.</em></span>
+    </h2>
+    <div class="chk">
+      <div class="row"><div class="box"></div><div><b>Pregúntale a alguien ajeno</b><span>«¿Qué crees que vendo?» Sin darle pistas.</span></div></div>
+      <div class="row"><div class="box"></div><div><b>Cuenta los toques</b><span>De abrir la web a poder escribirte.</span></div></div>
+      <div class="row"><div class="box"></div><div><b>Ábrela en el móvil, con datos</b><span>Mira cuánto tarda y si se lee bien.</span></div></div>
+    </div>
+    <p class="note">Si fallas en una, ya sabes <em>por dónde empezar.</em></p>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_dark.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 06 · Cierre (P2 Papel) -->
+<section class="post p2" id="s06">
+  <header class="top"><span>JGStudio · Diagnóstico web</span><span>Tu turno</span><b>06 / 06</b></header>
+  <div class="body">
+    <div class="kicker">Ahora cuéntanos</div>
+    <h1 class="h" style="font-size:124px">
+      <span>¿Cuál de las</span>
+      <span class="it">3 señales</span>
+      <span class="r">te pasa a ti?</span>
+    </h1>
+    <div class="cta">
+      <div class="row"><i>1</i><div><b>Dinos el número en comentarios</b><span>Uno, dos o tres. Lo hablamos.</span></div></div>
+      <div class="row"><i>2</i><div><b>Guárdalo para hacer la prueba</b><span>Son tres minutos y una libreta.</span></div></div>
+      <div class="row"><i>3</i><div><b>Envíaselo a quien tenga una web</b><span>Seguro que a alguien le ahorra clientes.</span></div></div>
+    </div>
+    <p class="url">Tu negocio necesita más que una página web · <b>jgstudio.dev</b></p>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_light.png" alt="JGStudio"><span>@jgstudio.dev</span></footer>
+</section>
+
+</body>
+</html>

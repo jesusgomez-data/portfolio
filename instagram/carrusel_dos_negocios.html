@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>JGStudio — Carrusel Misma clienta, dos negocios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --f-d:'Archivo',sans-serif; --f-s:'Fraunces',serif; --f-m:'JetBrains Mono',monospace; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;display:flex;flex-wrap:wrap;gap:40px;padding:40px;align-items:flex-start}
+
+/* Paletas del carrusel (solo dos): P5 Ceniza cálida (portada y cierre) y P1 Noche (interior) */
+.p5{--bg:#E3DACB;--fg:#1A1410;--em:#B3262A;--r:#D63031;--line:rgba(26,20,16,.2);--dim:rgba(26,20,16,.62);--card:rgba(26,20,16,.05)}
+.p1{--bg:#080808;--fg:#F0ECE5;--em:#E84446;--r:#D63031;--line:rgba(240,236,229,.16);--dim:rgba(240,236,229,.6);--card:rgba(240,236,229,.04)}
+
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;padding:72px;display:flex;flex-direction:column;
+  font-family:var(--f-d);background:var(--bg);color:var(--fg)}
+.top,.bot{display:flex;justify-content:space-between;align-items:center;flex:none;
+  font-family:var(--f-m);font-size:19px;letter-spacing:.14em;text-transform:uppercase}
+.top{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.top b{font-weight:500;color:var(--em)}
+.bot{padding-top:22px;border-top:1px solid var(--line);color:var(--dim)}
+.logo{height:60px;display:block}
+.body{flex:1;min-height:0;display:flex;flex-direction:column;position:relative}
+
+.kicker{font-family:var(--f-m);font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--em);margin-top:44px}
+.h{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.86;font-size:140px;margin-top:28px}
+.h span{display:block;white-space:nowrap}
+.h .it{font-family:var(--f-s);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.03em;font-stretch:100%}
+.h .r{color:var(--r)}
+
+/* Portada: móvil con los resultados de búsqueda */
+.ph{margin-top:auto;align-self:center;width:760px;height:470px;border:2px solid rgba(26,20,16,.35);border-bottom:none;border-radius:60px 60px 0 0;
+  background:#FBF8F2;padding:30px 34px 0;box-shadow:0 -10px 50px rgba(26,20,16,.12);position:relative;overflow:hidden;color:#1A1410}
+.ph .notch{width:150px;height:30px;border-radius:18px;background:#1A1410;margin:0 auto 22px}
+.ph .search{display:flex;align-items:center;gap:16px;background:#fff;border:1.5px solid rgba(26,20,16,.14);border-radius:999px;padding:15px 24px;font-size:26px;font-weight:600}
+.ph .search svg{width:28px;height:28px;flex:none}
+.ph .search span{margin-left:auto;font-family:var(--f-m);font-size:17px;letter-spacing:.1em;color:rgba(26,20,16,.5)}
+.res{display:grid;grid-template-columns:58px 1fr;gap:20px;align-items:start;margin-top:20px;padding:22px 24px;border-radius:24px;border:1.5px solid rgba(26,20,16,.14);background:#fff}
+.res i{font-style:normal;display:grid;place-items:center;width:58px;height:58px;border-radius:50%;font-weight:900;font-size:28px;background:rgba(26,20,16,.12);color:rgba(26,20,16,.55)}
+.res b{display:block;font-size:31px;font-weight:800;letter-spacing:-.01em}
+.res span{display:block;font-size:22px;color:rgba(26,20,16,.62);margin-top:4px}
+.res em{display:flex;gap:12px;margin-top:14px;font-style:normal}
+.res u{text-decoration:none;font-weight:700;font-size:21px;padding:9px 24px;border-radius:999px;background:#D63031;color:#fff}
+.res u.o{background:transparent;color:#1A1410;border:1.5px solid rgba(26,20,16,.3)}
+.res.a{border-color:#D63031;box-shadow:0 10px 30px rgba(214,48,49,.2)}
+.res.a i{background:#D63031;color:#fff}
+.res.b{opacity:.55}
+.mk{position:absolute;display:flex;align-items:center;gap:12px;background:var(--r);color:#fff;border-radius:999px;padding:8px 22px 8px 8px;
+  font-family:var(--f-m);font-size:18px;letter-spacing:.06em;text-transform:uppercase;box-shadow:0 8px 20px rgba(214,48,49,.35)}
+.mk i{font-style:normal;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#fff;color:var(--r);font-weight:800;font-size:19px}
+
+/* Momentos (interior) */
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:30px}
+.sig{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.88;font-size:104px;margin-top:26px}
+.sig span{display:block;white-space:nowrap}
+.sig em{font-style:normal;color:var(--em)}
+.ico{flex:none;margin-top:34px;width:128px;height:128px;border-radius:34px;border:2px solid var(--line);background:var(--card);display:grid;place-items:center;color:var(--fg)}
+.ico svg{width:70px;height:70px}
+.vs{display:flex;flex-direction:column;gap:18px;margin-top:38px}
+.opt{display:grid;grid-template-columns:70px 1fr;gap:24px;align-items:center;padding:24px 30px;border-radius:22px;border:1px solid var(--line);background:var(--card)}
+.opt .bd{font-style:normal;display:grid;place-items:center;width:70px;height:70px;border-radius:50%;font-weight:900;font-size:32px;border:2px solid var(--line);color:var(--dim)}
+.opt b{display:block;font-size:35px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.opt span{display:block;font-size:26px;line-height:1.3;color:var(--dim);margin-top:7px}
+.opt.a{border-color:rgba(232,68,70,.75);background:rgba(214,48,49,.12)}
+.opt.a .bd{background:var(--r);border-color:var(--r);color:#fff}
+.opt.a span{color:var(--fg);opacity:.82}
+.opt.b b{opacity:.62}
+.opt.b::after{content:"";}
+.chat{display:flex;flex-direction:column;gap:9px}
+.bub{display:inline-block;align-self:flex-start;max-width:640px;padding:12px 24px;border-radius:24px;font-size:27px;line-height:1.22;font-weight:500;background:rgba(240,236,229,.1)}
+.bub.out{align-self:flex-end;background:var(--r);color:#fff;border-bottom-right-radius:8px}
+.bub.in{border-bottom-left-radius:8px}
+.tm{font-family:var(--f-m);font-size:18px;letter-spacing:.1em;text-transform:uppercase;color:var(--em)}
+.tm.bad{color:var(--dim)}
+.test{margin-top:0;margin-bottom:34px;padding:28px 34px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.test .label{font-family:var(--f-m);font-size:18px;letter-spacing:.16em;text-transform:uppercase;color:var(--em);display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.test .label::before{content:"";width:34px;height:2px;background:currentColor}
+.test p{font-size:30px;line-height:1.3;font-weight:500}
+.test p + p{margin-top:10px;color:var(--dim);font-weight:400;font-size:26px}
+
+.trk{margin:auto 0 26px;display:flex;justify-content:space-between;align-items:center;position:relative}
+.trk::before{content:"";position:absolute;left:30px;right:30px;top:50%;height:2px;background:var(--line)}
+.trk i{position:relative;font-style:normal;font-family:var(--f-m);font-size:19px;letter-spacing:.08em;padding:11px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);color:var(--dim)}
+.trk i.done{color:var(--fg);border-color:rgba(240,236,229,.4)}
+.trk i.on{background:var(--r);border-color:var(--r);color:#fff;font-weight:700;box-shadow:0 8px 24px rgba(214,48,49,.4)}
+
+/* Cierre */
+.cta{margin-top:auto;margin-bottom:34px;display:flex;flex-direction:column;gap:18px}
+.cta .row{display:grid;grid-template-columns:64px 1fr;gap:22px;align-items:center;padding:24px 28px;border:1px solid var(--line);border-radius:20px;background:var(--card)}
+.cta .row i{font-style:normal;display:grid;place-items:center;width:64px;height:64px;border-radius:50%;background:var(--r);color:#fff;font-size:30px;font-weight:800}
+.cta .row b{display:block;font-size:34px;font-weight:800;letter-spacing:-.01em;line-height:1.1}
+.cta .row span{display:block;font-size:24px;color:var(--dim);margin-top:6px;line-height:1.3}
+.url{margin-bottom:26px;font-family:var(--f-m);font-size:20px;letter-spacing:.14em;text-transform:uppercase}
+.url b{color:var(--em);font-weight:500}
+.fine{font-family:var(--f-m);font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:16px}
+</style>
+</head>
+<body>
+
+<!-- 01 · Portada (P5 Ceniza cálida · L3 Producto) -->
+<section class="post p5" id="s01">
+  <header class="top"><span>JGStudio · Misma clienta</span><span>Un jueves, 21:40</span><b>01 / 06</b></header>
+  <div class="body">
+    <div class="kicker">Lucía quiere cenar pizza</div>
+    <h1 class="h">
+      <span>Misma clienta.</span>
+      <span class="it">Dos negocios.</span>
+      <span class="r" style="margin-top:30px">Solo uno vende.</span>
+    </h1>
+    <div class="ph">
+      <div class="notch"></div>
+      <div class="search"><svg viewBox="0 0 24 24" fill="none" stroke="#1A1410" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></svg>pizzería abierta ahora<span>21:40</span></div>
+      <div class="res a"><i>A</i><div><b>Pizzería A</b><span>★ 4,7 (212) · Abierto hasta las 23:30</span><em><u>Pedir</u><u class="o">Llamar</u></em></div></div>
+      <div class="res b"><i>B</i><div><b>Pizzería B</b><span>Sin reseñas · ¿Abierto?</span></div></div>
+      <div class="mk" style="right:30px;top:132px"><i>✓</i>Lucía elige A</div>
+    </div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_light.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 02 · 21:40 La búsqueda (P1 Noche) -->
+<section class="post p1" id="s02">
+  <header class="top"><span>JGStudio · Misma clienta</span><span>Paso 1 de 4</span><b>02 / 06</b></header>
+  <div class="body">
+    <div class="kicker">21:40 · La búsqueda</div>
+    <div class="head">
+      <h2 class="sig"><span>Lo primero:</span><span><em>que te encuentre.</em></span></h2>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.4" stroke="#E84446"/></svg></div>
+    </div>
+    <div class="vs">
+      <div class="opt a"><i class="bd">A</i><div><b>Ficha completa</b><span>Horario de hoy, fotos, 4,7 ★ y botón para pedir.</span></div></div>
+      <div class="opt b"><i class="bd">B</i><div><b>Ficha vacía o antigua</b><span>«¿Abierto?» Lucía no pregunta: pasa al siguiente.</span></div></div>
+    </div>
+    <div class="trk"><i class="on">21:40</i><i>21:44</i><i>21:48</i><i>21:53</i><i>22:00</i></div>
+    <div class="test">
+      <div class="label">Cómo se arregla</div>
+      <p>Reclama y completa tu ficha de Google. Son 15 minutos.</p>
+      <p>Horario real, fotos propias y un enlace para pedir.</p>
+    </div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_dark.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 03 · 21:44 La carta -->
+<section class="post p1" id="s03">
+  <header class="top"><span>JGStudio · Misma clienta</span><span>Paso 2 de 4</span><b>03 / 06</b></header>
+  <div class="body">
+    <div class="kicker">21:44 · La carta</div>
+    <div class="head">
+      <h2 class="sig"><span>Después:</span><span><em>que vea qué hay.</em></span></h2>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M8 8h8M8 12h8" stroke="#E84446"/></svg></div>
+    </div>
+    <div class="vs">
+      <div class="opt a"><i class="bd">A</i><div><b>Carta en el móvil</b><span>Una página ligera, con precios y botón de pedir.</span></div></div>
+      <div class="opt b"><i class="bd">B</i><div><b>Un PDF que no abre</b><span>O una foto borrosa en Instagram. Hay que hacer zoom y suerte.</span></div></div>
+    </div>
+    <div class="trk"><i class="done">21:40</i><i class="on">21:44</i><i>21:48</i><i>21:53</i><i>22:00</i></div>
+    <div class="test">
+      <div class="label">Cómo se arregla</div>
+      <p>Pon la carta en una página, no en un archivo.</p>
+      <p>Que cargue rápido y se lea sin hacer zoom.</p>
+    </div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_dark.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 04 · 21:48 La duda -->
+<section class="post p1" id="s04">
+  <header class="top"><span>JGStudio · Misma clienta</span><span>Paso 3 de 4</span><b>04 / 06</b></header>
+  <div class="body">
+    <div class="kicker">21:48 · Una duda</div>
+    <div class="head">
+      <h2 class="sig"><span>Luego:</span><span><em>que le contestes.</em></span></h2>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.1-4.4A8 8 0 1 1 21 12Z"/><path d="M9 11h6M9 14h3.5" stroke="#E84446"/></svg></div>
+    </div>
+    <div class="vs">
+      <div class="opt a"><i class="bd">A</i><div class="chat"><div class="bub in">¿Tenéis opción sin gluten?</div><div class="bub out">¡Sí! Masa sin gluten por 2 €. ¿Te la preparo? ✓✓</div><span class="tm">21:48 · responde al instante</span></div></div>
+      <div class="opt b"><i class="bd">B</i><div class="chat"><div class="bub in">¿Tenéis opción sin gluten?</div><span class="tm bad">Visto 21:48 · sin respuesta</span></div></div>
+    </div>
+    <div class="trk"><i class="done">21:40</i><i class="done">21:44</i><i class="on">21:48</i><i>21:53</i><i>22:00</i></div>
+    <div class="test">
+      <div class="label">Cómo se arregla</div>
+      <p>Automatiza las 5 preguntas de siempre.</p>
+      <p>Horario, precios, alérgenos, envío y reservas. Respuesta en segundos.</p>
+    </div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_dark.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 05 · 21:53 Pedir -->
+<section class="post p1" id="s05">
+  <header class="top"><span>JGStudio · Misma clienta</span><span>Paso 4 de 4</span><b>05 / 06</b></header>
+  <div class="body">
+    <div class="kicker">21:53 · Pedir</div>
+    <div class="head">
+      <h2 class="sig"><span>Y al final:</span><span><em>que sea fácil.</em></span></h2>
+      <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l-1 12H7Z"/><path d="M9 8a3 3 0 0 1 6 0" stroke="#E84446"/></svg></div>
+    </div>
+    <div class="vs">
+      <div class="opt a"><i class="bd">A</i><div><b>Pedido en 2 toques</b><span>Elige, confirma y recibe aviso cuando esté listo.</span></div></div>
+      <div class="opt b"><i class="bd">B</i><div><b>«Llama al local»</b><span>Línea ocupada. Lucía ya está en otra pestaña.</span></div></div>
+    </div>
+    <div class="trk"><i class="done">21:40</i><i class="done">21:44</i><i class="done">21:48</i><i class="on">21:53</i><i>22:00</i></div>
+    <div class="test">
+      <div class="label">Cómo se arregla</div>
+      <p>Pedido o reserva online con confirmación.</p>
+      <p>Sin llamadas, sin esperas y con recordatorio.</p>
+    </div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_dark.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 06 · Cierre (P5 Ceniza cálida) -->
+<section class="post p5" id="s06">
+  <header class="top"><span>JGStudio · Misma clienta</span><span>22:00</span><b>06 / 06</b></header>
+  <div class="body">
+    <div class="kicker">El resultado</div>
+    <h1 class="h" style="font-size:128px">
+      <span>A las 22:00</span>
+      <span class="it">Lucía ya cenó.</span>
+      <span class="r" style="margin-top:18px">En el negocio A.</span>
+    </h1>
+    <p style="font-size:31px;line-height:1.36;margin-top:30px;max-width:820px">La diferencia no fue la pizza. Fue <b>el sistema</b> que la atendió en cada paso.</p>
+    <div class="cta">
+      <div class="row"><i>1</i><div><b>Haz la prueba de Lucía hoy</b><span>Busca tu negocio desde el móvil y mira lo que ve ella.</span></div></div>
+      <div class="row"><i>2</i><div><b>Cuéntanos qué paso te falla</b><span>Ficha, carta, respuesta o pedido. Lo hablamos.</span></div></div>
+      <div class="row"><i>3</i><div><b>Guárdalo y envíaselo</b><span>A quien tenga un negocio con clientes con prisa.</span></div></div>
+    </div>
+    <p class="fine">Ejemplo ilustrativo, sin datos reales</p>
+    <p class="url">Tu negocio necesita más que una página web · <b>jgstudio.dev</b></p>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_light.png" alt="JGStudio"><span>@jgstudio.dev</span></footer>
+</section>
+
+</body>
+</html>

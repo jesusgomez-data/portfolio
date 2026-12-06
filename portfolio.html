@@ -470,6 +470,9 @@
     /* ── Reveal animations ───────────── */
     .reveal { opacity:0; transform:translateY(28px); }
 
+    @media(max-width:640px){
+        .footer-wrap { flex-direction:column; align-items:center; text-align:center; gap:14px; }
+    }
     @media(max-width:480px){
         .folio-cta { padding:80px 0; }
         .folio-cta-title { letter-spacing:-1.5px; }

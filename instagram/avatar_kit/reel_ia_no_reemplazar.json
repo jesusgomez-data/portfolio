@@ -1,0 +1,263 @@
+{
+  "schema": "jgstudio.avatar_reel.v1",
+  "_comment": "Ficha estructurada del reel (misma información que GUIA_COMPLETA.md, en formato máquina) para reutilizarla con scripts o con otras herramientas. Los bloques de 'blocks' están en inglés a propósito: el modelo entiende mejor las instrucciones en inglés; solo los diálogos (line) van en español. Personaje: SOLO el avatar JG (caricatura) de refs/.",
+  "meta": {
+    "id": "2026-11-12-ia-no-reemplaza",
+    "title": "IA en 30 segundos · La IA no va a reemplazar tu negocio",
+    "series": "IA en 30 segundos",
+    "pillar": "IA para negocios",
+    "carril": "B · avatar JG que habla",
+    "publish_at": "2026-11-11T19:00:00+01:00",
+    "platforms": [
+      "instagram_reel",
+      "tiktok"
+    ],
+    "cta_keyword": "IA",
+    "dialogue_language": "es",
+    "ai_label_required": true
+  },
+  "model": {
+    "id": "gemini-omni-1.2-flash",
+    "aspect_ratio": "9:16",
+    "draft_resolution": "360p",
+    "final_resolution": "720p",
+    "upscale_best_take_to": "1080p",
+    "price_per_second_usd": {
+      "360p": 0.023,
+      "720p": 0.07,
+      "1080p": 0.104,
+      "4k": 0.209
+    },
+    "limits": {
+      "max_clip_seconds": 15,
+      "extension_seconds_per_turn": "3-10",
+      "max_total_seconds_with_extension": 30,
+      "max_reference_images": 6,
+      "reference_images_per_character": 3
+    }
+  },
+  "blocks": {
+    "character": "a premium stylized photorealistic caricature of the official JGStudio character, the same man shown in the reference images: a slightly oversized head (about one fifth of the body height), short dense dark-brown curly hair with warm copper highlights, thin round metal glasses, a full trimmed beard with a short goatee, small silver hoop earrings, warm brown expressive eyes, a genuine friendly smirk, warm tan skin with natural texture. He wears a black zip-up hoodie with a small circular JG Studio logo on the left chest, matching the logo reference image exactly (white 'JG' letters with a red rising arrow, the word STUDIO in red, a thin red-to-white circle outline) and, whenever his legs are visible, black cargo joggers with a small JG Studio logo and white-and-black sneakers. Premium 3D-realistic character look: not a flat cartoon, not a different person",
+    "voice": "warm, upbeat and motivating, an adult male in his early thirties, speaking natural Latin American Spanish with a light neutral Venezuelan accent, medium-low pitch, clear diction, confident and friendly like a smart friend sharing something exciting, natural conversational pace of around 150 words per minute, an audible smile, real breaths and tiny pauses, energetic but never shouting",
+    "set": "a smooth seamless dark graphite studio backdrop (#161616), without curtain folds or vertical stripes, with a soft deep-red radial glow in the upper right corner and subtle film grain; nothing else in the frame (no props, no logos, no text). Warm key light from camera-left and a thin red-tinted rim light on the right edge of his hair and shoulder",
+    "camera": "Vertical 9:16 chest-up shot: from the top of his curls down to the middle of his torso, with about 12% of empty headroom above the hair and both hands always inside the frame when he gestures; eye-level, his face centered in the upper-middle third of the frame, the bottom 15% kept visually clean. Locked-off camera: no zoom, no reframing and no camera movement at all. The clip starts already in this exact framing, with him standing relaxed and facing the camera, arms down; the very first frame has the same framing as every other frame. A single continuous shot, no scene cuts, no camera shake.",
+    "acting": "Natural, relaxed and expressive acting: real blinking, subtle head and shoulder movement, eyebrows lifting on questions, small genuine smiles, hands entering the frame only at chest height and only when he gestures, mouth shapes precisely synchronized with the Spanish words, short natural pauses of about 0.3 seconds between sentences. Speech delivery: clean, fluent and rehearsed, like a professional presenter who knows the script by heart. He says each line exactly once and never repeats a word or a phrase. No filler sounds or words (no 'eh', 'mmm', 'este', 'o sea', 'pues'), no stutters, no false starts, no stretched syllables. Each sentence starts right on its time and the clip ends within half a second after the last word. The letters IA are pronounced as the two letters 'i' and 'a', never as the word 'ya'.",
+    "audio": "Audio: only his voice plus very quiet studio room tone. No music, no sound effects, no laughter, no background voices.",
+    "constraints": "Do not add captions, subtitles, watermarks or any on-screen text (only the small logo that is part of his hoodie stays visible). Keep his face, hair, glasses, beard, earrings, black hoodie with its JG Studio logo and caricature proportions identical to the references for the entire clip. No morphing, no extra fingers, no lip-sync drift."
+  },
+  "references": [
+    {
+      "id": "REF1",
+      "file": "refs/oficial_03_retrato.jpg",
+      "kind": "character",
+      "role": "Identidad: cara, rizos, gafas, barba, pendiente y sudadera con logo",
+      "attach_to": [
+        "T1"
+      ]
+    },
+    {
+      "id": "REF2",
+      "file": "refs/oficial_02_vistas_360.jpg",
+      "kind": "character",
+      "role": "Vestuario completo: sudadera negra, logo circular JG Studio, cargo, zapatillas",
+      "attach_to": [
+        "T1"
+      ]
+    },
+    {
+      "id": "REF3",
+      "file": "refs/oficial_01_hoja_personaje.jpg",
+      "kind": "character",
+      "role": "Vocabulario de gestos y expresiones (señalar, pulgar, brazos cruzados, pensando)",
+      "attach_to": [
+        "T1",
+        "T3"
+      ]
+    },
+    {
+      "id": "REF_LOGO",
+      "file": "refs/oficial_04_logo_pecho.jpg",
+      "kind": "logo",
+      "role": "Logo circular JG Studio del pecho: debe copiarse exactamente",
+      "attach_to": [
+        "T1"
+      ]
+    },
+    {
+      "id": "REF4",
+      "file": "refs/ref_05_set_estudio.jpg",
+      "kind": "set",
+      "role": "Plato vacío de marca (P4 Grafito + brillo rojo arriba a la derecha)",
+      "attach_to": [
+        "T1"
+      ]
+    }
+  ],
+  "takes": [
+    {
+      "id": "T1",
+      "mode": "new",
+      "duration_s": 12,
+      "purpose": "Gancho + problema + giro (0-15 s del reel)",
+      "beats": [
+        {
+          "t": [
+            0,
+            2.5
+          ],
+          "action": "He looks straight into the camera, serious and calm, with a slow small head shake for \"no\".",
+          "line": "La IA no va a reemplazar tu negocio."
+        },
+        {
+          "t": [
+            2.5,
+            4.7
+          ],
+          "action": "He leans slightly toward the camera, raises one finger and a smile appears, as if revealing a secret.",
+          "line": "Lo va a reemplazar el negocio que sí la use."
+        },
+        {
+          "t": [
+            4.7,
+            7.9
+          ],
+          "action": "He mimics typing on a phone with both thumbs, a tired knowing smirk, shoulders relaxed.",
+          "line": "Mientras tú contestas mensajes a mano, otro ya lo automatizó."
+        },
+        {
+          "t": [
+            7.9,
+            11.8
+          ],
+          "action": "He straightens up, the smile widens and his energy rises; he opens his palms, then points with one hand up and to his right (the viewer's right), leaving that area free.",
+          "line": "Y no hace falta ser grande para empezar."
+        }
+      ]
+    },
+    {
+      "id": "T2",
+      "mode": "extend",
+      "extends": "T1",
+      "duration_s": 10,
+      "purpose": "Solución + resultado (15-25 s del reel). Aquí entran las palabras clave en pantalla",
+      "beats": [
+        {
+          "t": [
+            0,
+            3.8
+          ],
+          "action": "He keeps the upbeat energy and counts off three fingers one by one, in rhythm.",
+          "line": "Empieza por lo repetitivo: responder, agendar, avisar."
+        },
+        {
+          "t": [
+            3.8,
+            7
+          ],
+          "action": "He gestures to the side as if handing the work off, then lifts a thumb.",
+          "line": "Que lo haga la inteligencia artificial. Tú, a vender."
+        },
+        {
+          "t": [
+            7,
+            9.4
+          ],
+          "action": "A light shrug, a confident half smile, shoulders relaxed.",
+          "line": "No es magia. Es un sistema."
+        }
+      ]
+    },
+    {
+      "id": "T3",
+      "mode": "extend",
+      "extends": "T2",
+      "duration_s": 5,
+      "purpose": "Payoff + CTA con palabra clave (25-30 s del reel)",
+      "beats": [
+        {
+          "t": [
+            0,
+            2.5
+          ],
+          "action": "He crosses his arms confidently, grounded, with a knowing smirk.",
+          "line": "El que empieza hoy, gana ventaja."
+        },
+        {
+          "t": [
+            2.6,
+            4.6
+          ],
+          "action": "He uncrosses one arm and points straight at the camera with a warm grin.",
+          "line": "¿Quieres el tuyo? Comenta IA."
+        }
+      ]
+    }
+  ],
+  "claims_to_confirm": [],
+  "post": {
+    "outro": "JGStudio-Video-Studio/engine/assets/JGStudio_Outro_Vertical.mp4",
+    "overlays": [
+      {
+        "t": [
+          0.0,
+          30.0
+        ],
+        "type": "subtitles",
+        "style": "Archivo 900 condensado, crema #F0ECE5, palabra activa en rojo #E84446, zona y 1080-1300"
+      },
+      {
+        "t": [
+          4.5,
+          7.0
+        ],
+        "type": "kinetic_text",
+        "text": "EL QUE SÍ LA USE",
+        "color": "#E84446",
+        "side": "right"
+      },
+      {
+        "t": [
+          15.5,
+          19.0
+        ],
+        "type": "checklist",
+        "items": [
+          "RESPONDER",
+          "AGENDAR",
+          "AVISAR"
+        ],
+        "tick_per_item": true,
+        "side": "right"
+      },
+      {
+        "t": [
+          22.5,
+          25.0
+        ],
+        "type": "kinetic_text",
+        "text": "ES UN SISTEMA",
+        "side": "right"
+      },
+      {
+        "t": [
+          27.4,
+          30.0
+        ],
+        "type": "cta",
+        "text": "COMENTA IA",
+        "style": "tarjeta CTA de marca"
+      }
+    ],
+    "sound": "SFX tick por cada palabra clave, whoosh en el giro (≈11,5 s), pista original de library/music a -24 dB con ducking bajo la voz, sonic logo en el outro",
+    "loudness": "-14 LUFS integrado, pico <= -1,5 dBTP"
+  },
+  "delivery": {
+    "file": "IA_no_te_reemplaza_30s.mp4",
+    "size": "1080x1920",
+    "fps": 30,
+    "caption_file": "caption_reel.txt",
+    "ai_label": "Activar etiqueta 'contenido generado con IA' en Instagram y TikTok"
+  },
+  "claims_note": "Reel de opinión: sin cifras, clientes ni testimonios. No requiere permisos.",
+  "review_notes": "Ver GUIA_COMPLETA.md §13 (revisión de las primeras tomas, 8 nov): duración del clip = habla + 0,5 s; el modelo habla a ~3 palabras/s."
+}

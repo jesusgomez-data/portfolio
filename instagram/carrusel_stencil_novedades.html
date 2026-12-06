@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>JGStudio — Carrusel · Lo nuevo en la web de Stencil2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --f-d:'Archivo',sans-serif; --f-s:'Fraunces',serif; --f-m:'JetBrains Mono',monospace; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;padding:40px;display:flex;flex-direction:column;gap:40px;align-items:flex-start}
+
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;padding:72px;display:flex;flex-direction:column;font-family:var(--f-d);flex:none}
+/* P1 · Noche (portada y cierre) */
+.dark{background:#080808;color:#F0ECE5;--r:#D63031;--em:#E84446;--line:rgba(240,236,229,.2);--dim:rgba(240,236,229,.66)}
+/* P2 · Papel (interior) */
+.light{background:#F0ECE5;color:#080808;--r:#D63031;--em:#D63031;--line:rgba(8,8,8,.16);--dim:rgba(8,8,8,.58)}
+
+.top,.bot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;flex:none;
+  font-family:var(--f-m);font-size:19px;letter-spacing:.14em;text-transform:uppercase}
+.top{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.top b{font-weight:500;color:var(--em)}
+.bot{padding-top:22px;border-top:1px solid var(--line);color:var(--dim)}
+.logo{height:60px;display:block}
+.body{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column}
+
+.kicker{font-family:var(--f-m);font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--em)}
+.h{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.86;font-size:100px;margin-top:20px}
+.h span{display:block;white-space:nowrap}
+.h .r{color:var(--r)}
+.h .it{font-family:var(--f-s);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.03em;font-stretch:100%;color:var(--em);line-height:.95;padding-bottom:10px}
+.p{font-size:30px;line-height:1.36;margin-top:26px;max-width:900px}
+
+/* Portada con foto */
+.photo{position:absolute;left:0;top:0;width:1080px;height:700px;
+  background:url(stencil2_assets/live/hero_0.png) -170px -80px / 1440px 900px no-repeat}
+.shade{position:absolute;inset:0;
+  background:linear-gradient(180deg,#080808 0%,rgba(8,8,8,.9) 8%,rgba(8,8,8,.3) 15%,rgba(8,8,8,0) 24%,rgba(8,8,8,0) 42%,rgba(8,8,8,.8) 50%,#080808 54%)}
+.photo::after{content:"";position:absolute;left:0;top:650px;width:70px;height:50px;background:linear-gradient(90deg,#080808 55%,transparent)}
+.zoom{width:100%;background-repeat:no-repeat}
+.cover .body{justify-content:flex-end}
+.cover .h{font-size:116px}
+.cover .h .it{font-size:132px}
+.index{display:flex;gap:14px;margin-top:30px;margin-bottom:34px}
+.index span{font-family:var(--f-m);font-size:17px;letter-spacing:.12em;text-transform:uppercase;padding:12px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(8,8,8,.55);color:var(--dim);white-space:nowrap}
+.index b{color:var(--em);font-weight:500;margin-right:8px}
+
+/* Marco de navegador con captura real */
+.frame{margin-top:34px;width:936px;border-radius:14px;overflow:hidden;background:#111;border:1px solid #080808;
+  box-shadow:0 40px 70px -34px rgba(8,8,8,.55)}
+.frame .bar{height:34px;background:#161616;display:flex;align-items:center;gap:8px;padding:0 14px}
+.frame .bar i{width:9px;height:9px;border-radius:50%;background:#3a3a3a}
+.frame .bar u{margin-left:14px;font-family:var(--f-m);font-size:14px;color:#8a8a8a;text-decoration:none;letter-spacing:.04em}
+.frame img{display:block;width:100%;object-fit:cover}
+
+.facts{display:grid;gap:22px;margin-top:auto;margin-bottom:34px}
+.facts.c3{grid-template-columns:repeat(3,1fr)}
+.facts.c4{grid-template-columns:repeat(4,1fr);gap:16px}
+.facts.c2{grid-template-columns:repeat(2,1fr);gap:22px 28px}
+.facts div{border-top:2px solid var(--fg,#080808);padding-top:12px}
+.facts .mono{font-family:var(--f-m);font-size:16px;letter-spacing:.12em;text-transform:uppercase;color:var(--r)}
+.facts p{font-size:24px;line-height:1.25;margin-top:6px;font-weight:600}
+.note{font-family:var(--f-m);font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:auto;margin-bottom:30px}
+
+/* Cierre */
+.cta{margin-top:auto;margin-bottom:40px;border:1px solid var(--line);border-radius:18px;padding:30px 36px;background:rgba(240,236,229,.04);display:flex;flex-direction:column;gap:12px}
+.cta .k{font-family:var(--f-m);font-size:18px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}
+.cta .w{font-weight:900;font-stretch:62%;text-transform:uppercase;font-size:84px;line-height:.9}
+.cta .w em{font-style:normal;color:var(--em)}
+.cta .d{font-size:28px;line-height:1.36;color:var(--dim)}
+.live{font-family:var(--f-m);font-size:19px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);margin-bottom:34px}
+.live b{color:var(--em);font-weight:500}
+</style>
+</head>
+<body>
+
+<!-- 01 · Portada -->
+<section class="post dark cover" id="s01">
+  <div class="photo"></div><div class="shade"></div>
+  <header class="top"><span>JGS — Caso real</span><span>Actualización</span><b>Stencil2</b></header>
+  <div class="body">
+    <div class="kicker">Tienda online · gafas de sol</div>
+    <h1 class="h">
+      <span>Lo nuevo en</span>
+      <span class="r" style="margin-top:14px">la web de</span>
+      <span class="it">Stencil2.</span>
+    </h1>
+    <p class="p" style="margin-bottom:34px">Un catálogo con precios claros, una sección editorial y los datos de calidad a la vista.</p>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_dark.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 02 · Catálogo -->
+<section class="post light" id="s02">
+  <header class="top"><span>01 · Catálogo</span><span>Stencil2</span><b>02 / 05</b></header>
+  <div class="body">
+    <div class="kicker" style="margin-top:44px">Lo nuevo</div>
+    <h2 class="h"><span>Precio, ahorro y</span><span class="r">envío en cada ficha.</span></h2>
+    <p class="p">Precio, ahorro y envío gratis, visibles en cada ficha de producto.</p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><u>stencil-2.vercel.app</u></div>
+      <div class="zoom" style="height:546px;background-image:url(stencil2_assets/live/cards.png);background-size:1730px 745px;background-position:-393px -126px"></div></div>
+    <div class="facts c3" style="margin-top:30px">
+      <div><span class="mono">Ahorro</span><p>Te ahorras 17 %</p></div>
+      <div><span class="mono">Precio</span><p>IVA incluido</p></div>
+      <div><span class="mono">Envío</span><p>Gratis</p></div>
+    </div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_light.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 03 · Editorial -->
+<section class="post light" id="s03">
+  <header class="top"><span>02 · Editorial</span><span>Stencil2</span><b>03 / 05</b></header>
+  <div class="body">
+    <div class="kicker" style="margin-top:44px">Lo nuevo</div>
+    <h2 class="h"><span>Del catálogo</span><span class="r">a la calle.</span></h2>
+    <p class="p">Una sección editorial muestra las gafas puestas y da acceso directo a cada modelo, con su precio a la vista.</p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><u>stencil-2.vercel.app</u></div>
+      <img src="stencil2_assets/live/editorial.png" style="height:404px;object-position:50% 50%" alt="Sección editorial de Stencil2"></div>
+    <div class="facts c4">
+      <div><span class="mono">Flersy</span><p>49 €</p></div>
+      <div><span class="mono">Ibzen</span><p>49 €</p></div>
+      <div><span class="mono">Blackeye</span><p>39 €</p></div>
+      <div><span class="mono">Ruben Smoke</span><p>39 €</p></div>
+    </div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_light.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 04 · Calidad -->
+<section class="post light" id="s04">
+  <header class="top"><span>03 · Calidad</span><span>Stencil2</span><b>04 / 05</b></header>
+  <div class="body">
+    <div class="kicker" style="margin-top:44px">Lo nuevo</div>
+    <h2 class="h"><span>Los materiales,</span><span class="r">a la vista.</span></h2>
+    <p class="p">Quien no puede tocar las gafas necesita datos para decidir. La web los pone en cuatro tarjetas.</p>
+    <div class="frame"><div class="bar"><i></i><i></i><i></i><u>stencil-2.vercel.app</u></div>
+      <div class="zoom" style="height:140px;background-image:url(stencil2_assets/live/calidad.png);background-size:1013px 238px;background-position:-39px -67px"></div></div>
+    <div class="facts c2" style="margin-top:44px;margin-bottom:0;gap:34px 28px">
+      <div><span class="mono" style="font-size:18px">Polarizadas UV400</span><p style="font-size:30px;margin-top:10px">Visión nítida y cero reflejos</p></div>
+      <div><span class="mono" style="font-size:18px">Acetato orgánico</span><p style="font-size:30px;margin-top:10px">Pulido a mano durante 72 horas</p></div>
+      <div><span class="mono" style="font-size:18px">Bisagras de acero</span><p style="font-size:30px;margin-top:10px">Estructura de 5 dientes</p></div>
+      <div><span class="mono" style="font-size:18px">Ajuste ultra-light</span><p style="font-size:30px;margin-top:10px">32 gramos</p></div>
+    </div>
+    <div class="note">Datos tal como los publica la web de Stencil2.</div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_light.png" alt="JGStudio"><span>Desliza →</span></footer>
+</section>
+
+<!-- 05 · Cierre -->
+<section class="post dark" id="s05">
+  <header class="top"><span>Tu turno</span><span>Stencil2</span><b>05 / 05</b></header>
+  <div class="body">
+    <div class="kicker" style="margin-top:44px">Para tu tienda</div>
+    <h2 class="h" style="font-size:130px"><span>¿Tu tienda</span><span>online se</span><span class="r">explica sola?</span></h2>
+    <p class="p">Precio claro, producto puesto y datos a la vista. Si quieres revisar cómo se ve la tuya, te cuento por dónde empezar.</p>
+    <div class="live" style="margin-top:30px">Míralo en vivo · <b>stencil-2.vercel.app</b></div>
+    <div class="cta">
+      <span class="k">Para revisar tu tienda</span>
+      <div class="w">Comenta <em>TIENDA</em></div>
+      <div class="d">Te escribo y te digo qué mejoraría primero.</div>
+    </div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_dark.png" alt="JGStudio"><span>@jgstudio.dev · jgstudio.dev</span></footer>
+</section>
+
+</body>
+</html>

@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CEO Dashboard — JGStudio</title>
+    <title>Centro de mando — JGStudio</title>
     <link rel="icon" type="image/svg+xml" href="img/logo.svg">
     <!-- Fontshare: Cabinet Grotesk & Satoshi -->
     <link href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@700,800&f[]=satoshi@400,500,700&display=swap" rel="stylesheet">
     <!-- Google Fonts: JetBrains Mono -->
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
     <link rel="stylesheet" href="portal-v2.css?v=3">
-    <link rel="stylesheet" href="admin-v2.css?v=1">
+    <link rel="stylesheet" href="admin-v2.css?v=4">
     <link rel="stylesheet" href="tareas.css?v=2">
     <style>
         .btn-chat-trigger {
@@ -23,7 +23,6 @@
             position: absolute !important;
             top: -8px !important;
             right: -8px !important;
-            background: #ff2a40 !important;
             background: linear-gradient(135deg, #ff2a40 0%, #ff5263 100%) !important;
             color: #ffffff !important;
             font-family: 'JetBrains Mono', monospace !important;
@@ -43,23 +42,15 @@
             pointer-events: none !important;
             animation: badgePop 0.35s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        .chat-badge.active {
-            display: inline-flex !important;
-        }
+        .chat-badge.active { display: inline-flex !important; }
         @keyframes badgePop {
             0% { transform: scale(0); opacity: 0; }
             70% { transform: scale(1.25); opacity: 1; }
             100% { transform: scale(1); opacity: 1; }
         }
         @keyframes chatPulseGlow {
-            0%, 100% {
-                border-color: rgba(255, 42, 64, 0.3);
-                box-shadow: 0 0 0 rgba(255, 42, 64, 0);
-            }
-            50% {
-                border-color: #ff2a40;
-                box-shadow: 0 0 16px rgba(255, 42, 64, 0.45);
-            }
+            0%, 100% { border-color: rgba(255, 42, 64, 0.3); box-shadow: 0 0 0 rgba(255, 42, 64, 0); }
+            50% { border-color: #ff2a40; box-shadow: 0 0 16px rgba(255, 42, 64, 0.45); }
         }
         .btn-chat-trigger.has-unread {
             border-color: #ff2a40 !important;
@@ -74,6 +65,8 @@
         <div class="v2-brand">
             <a href="index.html" class="ad-back" title="Volver al inicio" aria-label="Volver al inicio"><i class="fas fa-arrow-left"></i></a>
             <img class="v2-logo" src="img/logo_jgs_oficial.png" alt="JGStudio">
+            <span class="ad-brand-sep" aria-hidden="true"></span>
+            <span class="ad-env-pill" title="Sincronización en tiempo real con Supabase"><i></i> Live Sync</span>
         </div>
         <div class="v2-user">
             <span class="v2-email" id="userEmail">Cargando...</span>
@@ -83,31 +76,118 @@
 
     <main class="ad-main">
 
+        <!-- Editorial Command Hero -->
         <div class="ad-top">
-            <h1>Centro de mando</h1>
-            <button class="ad-btn primary" type="button" onclick="openModal()"><i class="fas fa-plus"></i> Nuevo proyecto</button>
+            <div>
+                <div class="ad-kicker"><span>00 //</span> OPERATIONS &amp; BILLING</div>
+                <h1>Centro de mando</h1>
+                <p class="ad-subtitle">
+                    Seguimiento de entregas, analítica y cobros recurrentes
+                    <span class="ad-period-chip" id="billingPeriod">--</span>
+                </p>
+            </div>
+            <div class="ad-top-actions">
+                <button class="ad-btn" type="button" onclick="exportCsv()" title="Exportar resumen de proyectos y cobros en CSV">
+                    <i class="fas fa-file-export"></i> Exportar CSV
+                </button>
+                <button class="ad-btn primary" type="button" onclick="openModal()">
+                    <i class="fas fa-plus"></i> Nuevo proyecto
+                </button>
+            </div>
         </div>
 
-        <section class="v2-card ad-kpis" aria-label="Resumen del estudio">
-            <div class="ad-kpi"><span class="v2-label">Proyectos</span><strong id="totalActive">0</strong></div>
-            <div class="ad-kpi"><span class="v2-label">Cobrado al mes</span><strong id="totalMrr">$0</strong></div>
-            <div class="ad-kpi" id="pendingKpi"><span class="v2-label">Por cobrar</span><strong id="totalPending">$0</strong></div>
-            <div class="ad-kpi"><span class="v2-label">Leads</span><strong id="totalLeads">0</strong></div>
+        <!-- Asymmetric Executive Financial Bento -->
+        <section class="ad-bento" aria-label="Resumen financiero y operativo del estudio">
+            <!-- Card 1: Revenue & Collection Health -->
+            <div class="ad-bento-card revenue">
+                <div class="ad-bento-head">
+                    <span class="ad-bento-tag"><i class="fas fa-wallet"></i> Recaudación mensual</span>
+                    <span class="ad-bento-chip" id="collectionBadge">0% cobrado</span>
+                </div>
+                <div class="ad-rev-row">
+                    <strong class="ad-big-num" id="totalMrr">$0</strong>
+                    <div class="ad-rev-sub">
+                        <div class="ad-mini-stat" id="pendingKpi">
+                            <span>Por cobrar</span>
+                            <strong id="totalPending">$0</strong>
+                        </div>
+                        <div class="ad-mini-stat">
+                            <span>MRR Facturable</span>
+                            <strong id="totalBillable">$0</strong>
+                        </div>
+                    </div>
+                </div>
+                <div class="ad-collect-wrap">
+                    <div class="ad-collect-meta">
+                        <span id="collectionMetaText">0 de 0 clientes al día</span>
+                        <span id="collectionPctText">0%</span>
+                    </div>
+                    <div class="ad-collect-bar">
+                        <div class="ad-collect-fill" id="collectionBar" style="width: 0%;"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Portfolio / Delivery Pulse -->
+            <div class="ad-bento-card">
+                <div class="ad-bento-head">
+                    <span class="ad-bento-tag"><i class="fas fa-layer-group"></i> Cartera activa</span>
+                    <span class="ad-bento-chip" id="avgProgressChip">0% media</span>
+                </div>
+                <strong class="ad-big-num" id="totalActive">0</strong>
+                <div class="ad-bento-foot">
+                    <span>Entregados: <strong id="doneProjectsCount">0</strong></span>
+                    <span>En curso: <strong id="inProgressCount">0</strong></span>
+                </div>
+            </div>
+
+            <!-- Card 3: Client Acquisition / Traffic -->
+            <div class="ad-bento-card">
+                <div class="ad-bento-head">
+                    <span class="ad-bento-tag"><i class="fas fa-chart-line"></i> Impacto en clientes</span>
+                    <span class="ad-bento-chip" id="convRateChip">0% conv.</span>
+                </div>
+                <strong class="ad-big-num" id="totalLeads">0</strong>
+                <div class="ad-bento-foot">
+                    <span>Visitas totales: <strong id="totalVisits">0</strong></span>
+                    <span>Leads captados</span>
+                </div>
+            </div>
         </section>
 
-        <section class="v2-card ad-table">
-            <div class="ad-row-grid ad-head">
-                <span class="v2-label">Proyecto</span>
-                <span class="v2-label">Fase</span>
-                <span class="v2-label ad-num">Visitas</span>
-                <span class="v2-label ad-num">Leads</span>
-                <span class="v2-label">Pago</span>
-                <span></span>
+        <!-- Filter & Search Command Bar -->
+        <section class="ad-toolbar" aria-label="Filtros y búsqueda">
+            <div class="ad-filters" id="filterBar" role="tablist">
+                <button type="button" class="ad-filter-pill active" data-filter="all" onclick="setFilter('all', this)">
+                    Todos <span class="f-cnt" id="cntAll">0</span>
+                </button>
+                <button type="button" class="ad-filter-pill alert-pill" data-filter="pending" onclick="setFilter('pending', this)">
+                    Por cobrar <span class="f-cnt" id="cntPending">0</span>
+                </button>
+                <button type="button" class="ad-filter-pill" data-filter="paid" onclick="setFilter('paid', this)">
+                    Al día <span class="f-cnt" id="cntPaid">0</span>
+                </button>
+                <button type="button" class="ad-filter-pill" data-filter="active" onclick="setFilter('active', this)">
+                    En desarrollo <span class="f-cnt" id="cntActive">0</span>
+                </button>
+                <button type="button" class="ad-filter-pill" data-filter="none" onclick="setFilter('none', this)">
+                    Sin mantenimiento <span class="f-cnt" id="cntNone">0</span>
+                </button>
             </div>
-            <div id="projectsList"></div>
+            <div class="ad-search">
+                <i class="fas fa-search"></i>
+                <input type="text" id="searchInput" placeholder="Buscar proyecto por nombre..." oninput="onSearchInput(this.value)" autocomplete="off" aria-label="Buscar proyecto por nombre">
+                <button type="button" id="searchClear" class="ad-search-clear" onclick="clearSearch()" title="Limpiar búsqueda" aria-label="Limpiar búsqueda" hidden><i class="fas fa-times"></i></button>
+            </div>
         </section>
+
+        <!-- Signature Project Cards -->
+        <section class="ad-projects-stack" id="projectsList" aria-label="Listado de proyectos"></section>
 
     </main>
+
+    <!-- Toast Container -->
+    <div class="ad-toast-wrap" id="toastWrap" aria-live="polite"></div>
 
     <!-- Sugerencias para "Fase actual": activan la escalera del portal -->
     <datalist id="fasesList">
@@ -125,6 +205,7 @@
         <div class="modal-content">
             <button class="modal-close" onclick="closeModal()" aria-label="Cerrar"><i class="fas fa-times"></i></button>
             <h2 class="modal-title">Nuevo proyecto</h2>
+            <p class="modal-sub">Crea el espacio del cliente en Supabase y genera su acceso al portal privado.</p>
             <form onsubmit="createProject(event)">
                 <div class="ad-field">
                     <label for="new_name">Nombre del proyecto</label>
@@ -137,14 +218,14 @@
                 <div class="ad-pair">
                     <div class="ad-field">
                         <label for="new_pass">Contraseña temporal</label>
-                        <input type="text" id="new_pass" value="jgstudio2024" required>
+                        <input type="text" id="new_pass" value="jgstudio2026" required>
                     </div>
                     <div class="ad-field">
-                        <label for="new_monto">Mantenimiento ($)</label>
-                        <input type="number" id="new_monto" value="0">
+                        <label for="new_monto">Mantenimiento ($/mes)</label>
+                        <input type="number" id="new_monto" value="0" min="0">
                     </div>
                 </div>
-                <button type="submit" class="ad-btn primary">Crear cliente</button>
+                <button type="submit" class="ad-btn primary">Crear proyecto y cliente</button>
             </form>
         </div>
     </div>
@@ -153,58 +234,331 @@
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     <script src="jg_core_v3.js?v=3.3"></script>
     <script src="tareas.js?v=1"></script>
-    
+
     <script>
         async function logout(e) {
             e.preventDefault();
             localStorage.removeItem('demo_email');
-            try { await supabaseClient.auth.signOut(); } catch(e){}
+            try { await supabaseClient.auth.signOut(); } catch(err){}
             window.location.href = 'login.html';
         }
 
+        const STAGES = [
+            { name: 'Diagnóstico', match: ['diagnostico', 'brief', 'analisis'] },
+            { name: 'Diseño',      match: ['diseno', 'design', 'prototipo'] },
+            { name: 'Frontend',    match: ['frontend', 'front-end', 'interfaz'] },
+            { name: 'Backend',     match: ['backend', 'back-end', 'base de datos'] },
+            { name: 'Pruebas',     match: ['prueba', 'checkin', 'check-in', 'qa', 'test'] },
+            { name: 'Lanzamiento', match: ['lanzamiento', 'deploy', 'publica', 'live', 'produccion', 'terminado'] }
+        ];
+
+        const PAY_LABEL = { paid: 'Al día', pending: 'Pendiente', none: 'Sin servicio' };
         let currentProjects = [];
+        let activeFilter = 'all';
+        let searchQuery = '';
+
+        function showToast(message, type = 'ok') {
+            const wrap = document.getElementById('toastWrap');
+            if (!wrap) return;
+            const toast = document.createElement('div');
+            toast.className = `ad-toast ${type}`;
+            toast.innerHTML = `<i class="fas ${type === 'err' ? 'fa-exclamation-circle' : 'fa-check-circle'}"></i><span>${escapeHtml(message)}</span>`;
+            wrap.appendChild(toast);
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateY(6px)';
+                toast.style.transition = 'all 0.25s ease';
+                setTimeout(() => toast.remove(), 260);
+            }, 3000);
+        }
+
+        function parseNum(val) {
+            const str = String(val || '0').replace(/k/i, '000').replace(/[^0-9]/g, '');
+            const n = parseInt(str, 10);
+            return isNaN(n) ? 0 : n;
+        }
+
+        function formatMoney(n) {
+            return '$' + Number(n || 0).toLocaleString('es-ES');
+        }
+
+        function getMonogram(name) {
+            const clean = String(name || 'JG').trim();
+            const parts = clean.split(/\s+/).filter(Boolean);
+            if (parts.length >= 2) return (parts[0][0] + parts[1][0]).toUpperCase();
+            return clean.slice(0, 2).toUpperCase();
+        }
+
+        function getDomain(url) {
+            if (!url) return '';
+            try {
+                const u = new URL(url.startsWith('http') ? url : 'https://' + url);
+                return u.hostname.replace(/^www\./, '');
+            } catch (e) {
+                return '';
+            }
+        }
+
+        function getStageIndex(estado, pct) {
+            if (pct >= 100) return STAGES.length - 1;
+            const norm = String(estado || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+            for (let i = STAGES.length - 1; i >= 0; i--) {
+                if (STAGES[i].match.some(k => norm.includes(k))) return i;
+            }
+            return Math.min(STAGES.length - 1, Math.floor((pct / 100) * STAGES.length));
+        }
+
+        function getStoredPayLink(projectId, p) {
+            return (p && p.stripe_payment_link) || localStorage.getItem('jg_paylink_' + projectId) || '';
+        }
 
         function calculateMetrics(projects) {
             const totalProjects = projects.length;
             let totalMrr = 0;
             let totalPending = 0;
             let totalLeads = 0;
-            
+            let totalVisits = 0;
+            let sumProgress = 0;
+            let doneCount = 0;
+            let paidClients = 0;
+            let billableClients = 0;
+            let pendingClients = 0;
+            let noneClients = 0;
+            let activeDevClients = 0;
+
             projects.forEach(p => {
-                if (p.mantenimiento === 'paid') totalMrr += Number(p.monto_mantenimiento) || 0;
-                if (p.mantenimiento === 'pending') totalPending += Number(p.monto_mantenimiento) || 0;
-                
-                const leadsStr = String(p.leads || '0');
-                const l = leadsStr.replace(/k/i, '000').replace(/[^0-9]/g, '');
-                if (!isNaN(parseInt(l))) totalLeads += parseInt(l);
+                const amount = Number(p.monto_mantenimiento) || 0;
+                const pct = Math.max(0, Math.min(100, parseInt(p.progreso, 10) || 0));
+                sumProgress += pct;
+                if (pct >= 100) doneCount++;
+                else activeDevClients++;
+
+                if (p.mantenimiento === 'paid') {
+                    totalMrr += amount;
+                    paidClients++;
+                    billableClients++;
+                } else if (p.mantenimiento === 'pending') {
+                    totalPending += amount;
+                    pendingClients++;
+                    billableClients++;
+                } else {
+                    noneClients++;
+                }
+
+                totalLeads += parseNum(p.leads);
+                totalVisits += parseNum(p.visitas);
             });
-            
+
+            const totalBillable = totalMrr + totalPending;
+            const collectPct = totalBillable > 0 ? Math.round((totalMrr / totalBillable) * 100) : (paidClients > 0 ? 100 : 0);
+            const avgProgress = totalProjects > 0 ? Math.round(sumProgress / totalProjects) : 0;
+            const convRate = totalVisits > 0 ? ((totalLeads / totalVisits) * 100).toFixed(1) : '0.0';
+
             document.getElementById('totalActive').textContent = totalProjects;
-            document.getElementById('totalMrr').textContent = '$' + totalMrr;
-            document.getElementById('totalLeads').textContent = totalLeads;
-            document.getElementById('totalPending').textContent = '$' + totalPending;
-            document.getElementById('pendingKpi').classList.toggle('alert', totalPending > 0);
+            document.getElementById('totalMrr').textContent = formatMoney(totalMrr);
+            document.getElementById('totalPending').textContent = formatMoney(totalPending);
+            document.getElementById('totalBillable').textContent = formatMoney(totalBillable);
+            document.getElementById('totalLeads').textContent = totalLeads.toLocaleString('es-ES');
+            document.getElementById('totalVisits').textContent = totalVisits.toLocaleString('es-ES');
+
+            document.getElementById('doneProjectsCount').textContent = doneCount;
+            document.getElementById('inProgressCount').textContent = activeDevClients;
+            document.getElementById('avgProgressChip').textContent = avgProgress + '% media';
+            document.getElementById('convRateChip').textContent = convRate + '% conv.';
+
+            const pendingEl = document.getElementById('pendingKpi');
+            pendingEl.classList.toggle('alert', totalPending > 0);
+
+            const badge = document.getElementById('collectionBadge');
+            badge.textContent = collectPct + '% cobrado';
+            badge.className = 'ad-bento-chip ' + (totalPending > 0 ? 'warn' : (totalBillable > 0 ? 'ok' : ''));
+
+            document.getElementById('collectionMetaText').textContent =
+                billableClients > 0
+                    ? `${paidClients} de ${billableClients} cuentas con cuota al día`
+                    : 'Sin cuotas mensuales activas';
+            document.getElementById('collectionPctText').textContent = collectPct + '%';
+            document.getElementById('collectionBar').style.width = collectPct + '%';
+
+            // Filter counts
+            document.getElementById('cntAll').textContent = totalProjects;
+            document.getElementById('cntPending').textContent = pendingClients;
+            document.getElementById('cntPaid').textContent = paidClients;
+            document.getElementById('cntActive').textContent = activeDevClients;
+            document.getElementById('cntNone').textContent = noneClients;
+        }
+
+        function setFilter(filter, btnEl) {
+            activeFilter = filter;
+            document.querySelectorAll('.ad-filter-pill').forEach(b => b.classList.remove('active'));
+            if (btnEl) btnEl.classList.add('active');
+            applyFilters();
+        }
+
+        function onSearchInput(val) {
+            searchQuery = String(val || '').trim().toLowerCase();
+            const clearBtn = document.getElementById('searchClear');
+            if (clearBtn) clearBtn.hidden = !searchQuery;
+            applyFilters();
+        }
+
+        function clearSearch() {
+            const input = document.getElementById('searchInput');
+            if (input) {
+                input.value = '';
+                input.focus();
+            }
+            onSearchInput('');
+        }
+
+        function toggleProjectCard(id, event) {
+            if (event && event.target.closest('a, button, input, select')) return;
+            const card = document.getElementById('proj_card_' + id);
+            if (!card) return;
+            const isOpen = card.classList.toggle('is-open');
+            const header = card.querySelector('.ad-card-header');
+            if (header) header.setAttribute('aria-expanded', String(isOpen));
+        }
+
+        async function getAccessToken() {
+            try {
+                const { data } = await supabaseClient.auth.getSession();
+                return data?.session?.access_token || null;
+            } catch (e) {
+                return null;
+            }
+        }
+
+        function generateTempPassword(id) {
+            const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghjkmnpqrstuvwxyz23456789';
+            let pass = 'JGS-';
+            for (let i = 0; i < 8; i++) pass += chars[Math.floor(Math.random() * chars.length)];
+            const input = document.getElementById('newpass_' + id);
+            if (input) input.value = pass;
+        }
+
+        async function setClientPassword(id, email) {
+            const input = document.getElementById('newpass_' + id);
+            const password = (input?.value || '').trim();
+            if (password.length < 6) {
+                showToast('La contraseña debe tener al menos 6 caracteres.', 'err');
+                if (input) input.focus();
+                return;
+            }
+
+            const token = await getAccessToken();
+            if (!token) {
+                showToast('Inicia sesión real como CEO en login.html para cambiar contraseñas.', 'err');
+                return;
+            }
+
+            const btn = document.getElementById('setpass_btn_' + id);
+            const origText = btn ? btn.innerHTML : '';
+            if (btn) { btn.disabled = true; btn.textContent = 'Aplicando...'; }
+
+            try {
+                const resp = await fetch('/api/admin-set-password', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Authorization': 'Bearer ' + token
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+                const data = await resp.json().catch(() => ({}));
+                if (!resp.ok) throw new Error(data.error || 'Error del servidor (' + resp.status + ')');
+
+                showToast(data.mode === 'created'
+                    ? `Cuenta creada y confirmada para ${email}`
+                    : `Contraseña actualizada para ${email}`);
+            } catch (err) {
+                console.error('[setClientPassword]', err);
+                showToast(err.message || 'No se pudo actualizar la contraseña.', 'err');
+            } finally {
+                if (btn) { btn.disabled = false; btn.innerHTML = origText; }
+            }
+        }
+
+        async function copyClientCredentials(id, email, projectName) {
+            const pass = (document.getElementById('newpass_' + id)?.value || '').trim();
+            const text = `Hola! Aquí tienes tu acceso al portal privado de ${projectName} en JGStudio:\nWeb: https://jgstudio.dev/login.html\nCorreo: ${email}${pass ? `\nContraseña: ${pass}` : ''}`;
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('Acceso copiado para enviar por WhatsApp o email.');
+            } catch (e) {
+                showToast('No se pudo copiar al portapapeles.', 'err');
+            }
+        }
+
+        async function sendPasswordReset(email, projectName) {
+            if (!email) return;
+            try {
+                const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
+                    redirectTo: window.location.origin + '/login.html'
+                });
+                if (error) throw error;
+                showToast(`Enlace de contraseña enviado a ${email}`);
+            } catch (err) {
+                console.error('Reset password error:', err);
+                showToast('No se pudo enviar el correo: ' + (err.message || 'verifica Auth en Supabase'), 'err');
+            }
+        }
+
+        function applyFilters() {
+            const cards = document.querySelectorAll('#projectsList .ad-project');
+            let visible = 0;
+            cards.forEach(card => {
+                const pay = card.dataset.pay || 'none';
+                const pct = parseInt(card.dataset.pct || '0', 10);
+                const haystack = (card.dataset.search || '').toLowerCase();
+
+                let matchFilter = true;
+                if (activeFilter === 'pending') matchFilter = pay === 'pending';
+                else if (activeFilter === 'paid') matchFilter = pay === 'paid';
+                else if (activeFilter === 'none') matchFilter = pay !== 'paid' && pay !== 'pending';
+                else if (activeFilter === 'active') matchFilter = pct < 100;
+
+                const matchSearch = !searchQuery || haystack.includes(searchQuery);
+                const show = matchFilter && matchSearch;
+                card.hidden = !show;
+                if (show) visible++;
+            });
+
+            let emptyMsg = document.getElementById('filterEmptyState');
+            if (visible === 0 && currentProjects.length > 0) {
+                if (!emptyMsg) {
+                    emptyMsg = document.createElement('p');
+                    emptyMsg.id = 'filterEmptyState';
+                    emptyMsg.className = 'ad-empty';
+                    emptyMsg.textContent = 'Ningún proyecto coincide con este filtro o búsqueda.';
+                    document.getElementById('projectsList').appendChild(emptyMsg);
+                }
+            } else if (emptyMsg) {
+                emptyMsg.remove();
+            }
         }
 
         document.addEventListener('DOMContentLoaded', async () => {
+            const period = new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+            document.getElementById('billingPeriod').textContent = period;
+
             const email = localStorage.getItem('jg_user_email') || localStorage.getItem('demo_email');
-            if(email) {
+            if (email) {
                 document.getElementById('userEmail').textContent = email;
             } else {
                 window.location.href = 'login.html';
+                return;
             }
 
             try {
-                // Cargar proyectos reales de Supabase
                 currentProjects = await loadAllProjects();
                 calculateMetrics(currentProjects);
                 renderProjects(currentProjects);
             } catch (e) {
                 console.error("Error loading projects:", e);
-                document.getElementById('projectsList').innerHTML = "<p style='color:red;text-align:center;'>Error cargando proyectos. Verifica la conexión a Supabase.</p>";
+                document.getElementById('projectsList').innerHTML = "<p class='ad-empty' style='color:#ff4d4f;'>Error cargando proyectos. Verifica la conexión a Supabase.</p>";
             }
 
-            // Inicializar badges y suscripciones en tiempo real de forma segura
             try {
                 if (currentProjects && currentProjects.length > 0) {
                     currentProjects.forEach(p => {
@@ -222,18 +576,8 @@
                             const updated = payload.new;
                             const vInput = document.getElementById('v_' + updated.id);
                             const lInput = document.getElementById('l_' + updated.id);
-                            if (vInput && vInput.value !== String(updated.visitas)) {
-                                vInput.value = updated.visitas;
-                                vInput.style.transition = 'all 0.3s ease';
-                                vInput.style.background = 'rgba(255, 42, 64, 0.2)';
-                                setTimeout(() => { vInput.style.background = ''; }, 1000);
-                            }
-                            if (lInput && lInput.value !== String(updated.leads)) {
-                                lInput.value = updated.leads;
-                                lInput.style.transition = 'all 0.3s ease';
-                                lInput.style.background = 'rgba(255, 42, 64, 0.2)';
-                                setTimeout(() => { lInput.style.background = ''; }, 1000);
-                            }
+                            if (vInput && vInput.value !== String(updated.visitas)) vInput.value = updated.visitas;
+                            if (lInput && lInput.value !== String(updated.leads)) lInput.value = updated.leads;
 
                             const idx = currentProjects.findIndex(p => p.id === updated.id);
                             if (idx !== -1) {
@@ -244,41 +588,146 @@
                         }
                     });
                 }
-            } catch(realtimeErr) {
+            } catch (realtimeErr) {
                 console.warn("Aviso: Realtime no disponible en este momento:", realtimeErr);
             }
         });
-        
-        const PAY_LABEL = { paid: 'Al día', pending: 'Pendiente' };
 
         function attr(text) {
             return String(text == null ? '' : text)
                 .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
         }
 
-        function summaryHtml(p) {
+        function headerHtml(p) {
             const pct = Math.max(0, Math.min(100, parseInt(p.progreso, 10) || 0));
-            const payCls = p.mantenimiento === 'paid' || p.mantenimiento === 'pending' ? p.mantenimiento : '';
+            const payKey = p.mantenimiento === 'paid' || p.mantenimiento === 'pending' ? p.mantenimiento : 'none';
+            const domain = getDomain(p.proyecto_url);
             return `
-                <div>
-                    <div class="ad-name" title="${attr(p.nombre_proyecto)}">${escapeHtml(p.nombre_proyecto)}</div>
-                    <div class="ad-mail" title="${attr(p.cliente_email)}">${escapeHtml(p.cliente_email)}</div>
-                </div>
-                <div>
-                    <div class="ad-phase" title="${attr(p.estado)}">${escapeHtml(p.estado || 'Sin fase')}</div>
-                    <div class="ad-progress">
-                        <span class="ad-track"><i class="${pct >= 100 ? 'done' : ''}" style="width:${pct}%"></i></span>
-                        <span class="ad-pct">${pct}%</span>
+                <div class="ad-id-block">
+                    <div class="ad-monogram">${escapeHtml(getMonogram(p.nombre_proyecto))}</div>
+                    <div class="ad-id-text">
+                        <div class="ad-name-row">
+                            <span class="ad-name" title="${attr(p.nombre_proyecto)}">${escapeHtml(p.nombre_proyecto)}</span>
+                            ${domain ? `<a class="ad-domain-link" href="${attr(p.proyecto_url)}" target="_blank" rel="noopener">${escapeHtml(domain)} <i class="fas fa-arrow-up-right-from-square" style="font-size:8px;"></i></a>` : ''}
+                        </div>
+                        <div class="ad-mail" title="${attr(p.cliente_email)}">${escapeHtml(p.cliente_email)}</div>
                     </div>
                 </div>
-                <div class="ad-cell-num" data-label="Visitas">${escapeHtml(String(p.visitas ?? 0))}</div>
-                <div class="ad-cell-num" data-label="Leads">${escapeHtml(String(p.leads ?? 0))}</div>
-                <div class="ad-pay">$${Number(p.monto_mantenimiento) || 0}<small class="${payCls}">${PAY_LABEL[p.mantenimiento] || 'Sin servicio'}</small></div>`;
+
+                <div class="ad-header-pct ${pct >= 100 ? 'done' : ''}">
+                    <span>${escapeHtml(p.estado || 'Sin fase')}</span>
+                    <strong>${pct}%</strong>
+                </div>
+
+                <div class="ad-header-pay">
+                    <span class="ad-pay-amount">${formatMoney(p.monto_mantenimiento)}<small>/mes</small></span>
+                    <button type="button" class="ad-pay-status ${payKey}" onclick="quickTogglePay('${p.id}')" title="Clic para alternar estado de cobro">
+                        ${PAY_LABEL[payKey]}
+                    </button>
+                </div>
+
+                <span class="ad-chevron" aria-hidden="true"><i class="fas fa-chevron-down"></i></span>
+            `;
+        }
+
+        function detailsHtml(p) {
+            const pct = Math.max(0, Math.min(100, parseInt(p.progreso, 10) || 0));
+            const stageIdx = getStageIndex(p.estado, pct);
+            const miniSteps = STAGES.map((st, idx) => {
+                const cls = pct >= 100 || idx < stageIdx ? 'done' : (idx === stageIdx ? 'current' : '');
+                return `<span class="ad-mini-step ${cls}" title="${st.name}"></span>`;
+            }).join('');
+
+            return `
+                <div class="ad-phase-block">
+                    <div class="ad-phase-top">
+                        <span class="ad-phase-label" title="${attr(p.estado)}">${escapeHtml(p.estado || 'Sin fase')}</span>
+                        <span class="ad-pct ${pct >= 100 ? 'done' : ''}">${pct}%</span>
+                    </div>
+                    <div class="ad-track"><i class="${pct >= 100 ? 'done' : ''}" style="width:${pct}%"></i></div>
+                    <div class="ad-mini-steps" aria-hidden="true">${miniSteps}</div>
+                </div>
+
+                <div class="ad-metrics-pill">
+                    <div class="ad-m-col">
+                        <span>Visitas</span>
+                        <strong>${escapeHtml(String(p.visitas ?? 0))}</strong>
+                    </div>
+                    <span class="ad-m-sep"></span>
+                    <div class="ad-m-col">
+                        <span>Leads</span>
+                        <strong>${escapeHtml(String(p.leads ?? 0))}</strong>
+                    </div>
+                </div>
+            `;
+        }
+
+        function billingPaneHtml(p) {
+            const payKey = p.mantenimiento === 'paid' || p.mantenimiento === 'pending' ? p.mantenimiento : 'none';
+            const payLink = getStoredPayLink(p.id, p);
+            const period = new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+            return `
+                <div class="ad-billing-pane">
+                    <div class="ad-bill-box">
+                        <h4>
+                            <span>Estado de cobro · ${escapeHtml(period)}</span>
+                            <span class="ad-pay-status ${payKey}" style="pointer-events:none;">${PAY_LABEL[payKey]}</span>
+                        </h4>
+                        <div class="ad-bill-summary">
+                            <div class="ad-bill-price">${formatMoney(p.monto_mantenimiento)} <span>/mes</span></div>
+                            <span class="ad-mail">${escapeHtml(p.cliente_email)}</span>
+                        </div>
+                        <div class="ad-bill-actions">
+                            ${payKey !== 'paid'
+                                ? `<button type="button" class="ad-btn success sm" onclick="setPaymentStatus('${p.id}', 'paid')"><i class="fas fa-check"></i> Marcar como pagado</button>`
+                                : `<button type="button" class="ad-btn sm" onclick="setPaymentStatus('${p.id}', 'pending')"><i class="fas fa-clock"></i> Marcar pendiente</button>`
+                            }
+                            <button type="button" class="ad-btn sm" onclick="sendPaymentReminder('${p.id}')">
+                                <i class="fas fa-paper-plane"></i> Enviar aviso al chat
+                            </button>
+                            <button type="button" class="ad-btn sm" onclick="copyBillingSummary('${p.id}')">
+                                <i class="far fa-copy"></i> Copiar resumen
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="ad-bill-box">
+                        <h4>
+                            <span><i class="fab fa-stripe-s" style="color:var(--ad-accent-bright);margin-right:6px;"></i> Enlace de pago (Stripe)</span>
+                            <span>${payLink ? 'Configurado' : 'Opcional'}</span>
+                        </h4>
+                        <div class="ad-stripe-row">
+                            <input type="url" id="paylink_${p.id}" value="${attr(payLink)}" placeholder="https://buy.stripe.com/...">
+                            <button type="button" class="ad-btn sm primary" onclick="savePayLink('${p.id}')">Guardar</button>
+                            ${payLink ? `<button type="button" class="ad-btn sm" onclick="copyPayLink('${p.id}')" title="Copiar enlace de pago"><i class="far fa-copy"></i></button>` : ''}
+                        </div>
+                        <p class="ad-bill-hint">
+                            Pega aquí el <strong>Stripe Payment Link</strong> mensual del cliente para copiarlo o incluirlo automáticamente en el aviso de cobro por chat.
+                        </p>
+                    </div>
+                </div>
+            `;
         }
 
         function paintRow(p) {
-            const el = document.getElementById('sum_' + p.id);
-            if (el) el.innerHTML = summaryHtml(p);
+            const headEl = document.getElementById('head_' + p.id);
+            if (headEl) headEl.innerHTML = headerHtml(p);
+
+            const sumEl = document.getElementById('sum_' + p.id);
+            if (sumEl) sumEl.innerHTML = detailsHtml(p);
+
+            const card = document.getElementById('proj_card_' + p.id);
+            if (card) {
+                const payKey = p.mantenimiento === 'paid' || p.mantenimiento === 'pending' ? p.mantenimiento : 'none';
+                card.dataset.pay = payKey;
+                card.dataset.pct = Math.max(0, Math.min(100, parseInt(p.progreso, 10) || 0));
+                card.dataset.search = `${p.nombre_proyecto || ''} ${p.cliente_email || ''} ${p.estado || ''}`;
+            }
+            const billPane = document.getElementById('bill_pane_' + p.id);
+            if (billPane) billPane.innerHTML = billingPaneHtml(p);
+            const mantSel = document.getElementById('mant_' + p.id);
+            if (mantSel && p.mantenimiento) mantSel.value = p.mantenimiento;
+            applyFilters();
         }
 
         function renderProjects(projects) {
@@ -291,88 +740,250 @@
             list.innerHTML = '';
 
             projects.forEach((p) => {
+                const payKey = p.mantenimiento === 'paid' || p.mantenimiento === 'pending' ? p.mantenimiento : 'none';
+                const pct = Math.max(0, Math.min(100, parseInt(p.progreso, 10) || 0));
                 const row = document.createElement('article');
+                row.id = 'proj_card_' + p.id;
                 row.className = 'ad-project tk-scope';
+                row.dataset.pay = payKey;
+                row.dataset.pct = pct;
+                row.dataset.search = `${p.nombre_proyecto || ''} ${p.cliente_email || ''} ${p.estado || ''}`;
+
                 row.innerHTML = `
-                    <div class="ad-row-grid ad-row">
-                        <div class="ad-summary" id="sum_${p.id}">${summaryHtml(p)}</div>
-                        <div class="ad-actions">
-                            <button type="button" class="ad-btn btn-chat-trigger" id="btn_chat_${p.id}" data-tab="chat" onclick="rowTab(this, '${p.id}')">
-                                Chat <span class="chat-badge" id="chat_badge_${p.id}"></span>
-                            </button>
-                            <button type="button" class="ad-btn" data-tab="tasks" onclick="rowTab(this, '${p.id}')">
-                                Tareas <span class="tk-count" data-tk-count hidden></span>
-                            </button>
-                            <button type="button" class="ad-btn" data-tab="edit" onclick="rowTab(this, '${p.id}')">Editar</button>
-                            <a class="ad-btn" href="portal.html?viewAs=${encodeURIComponent(p.cliente_email)}" target="_blank" title="Ver lo que ve el cliente" aria-label="Ver portal del cliente"><i class="far fa-eye"></i></a>
-                        </div>
+                    <div class="ad-card-header" id="head_${p.id}" role="button" tabindex="0" aria-expanded="false" onclick="toggleProjectCard('${p.id}', event)" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleProjectCard('${p.id}', event);}">
+                        ${headerHtml(p)}
                     </div>
 
-                    <div id="chat_sec_${p.id}" class="ad-drawer" style="display:none;">
-                        <div data-pane="edit" hidden>
-                            <form class="ad-form" onsubmit="saveProject(event, '${p.id}')">
-                                <div class="ad-field wide">
-                                    <label for="name_${p.id}">Nombre del proyecto</label>
-                                    <input type="text" id="name_${p.id}" value="${attr(p.nombre_proyecto)}" spellcheck="false">
-                                </div>
-                                <div class="ad-field">
-                                    <label for="monto_${p.id}">Mantenimiento ($)</label>
-                                    <input type="number" id="monto_${p.id}" value="${attr(p.monto_mantenimiento)}">
-                                </div>
-                                <div class="ad-field">
-                                    <label for="mant_${p.id}">Estado de pago</label>
-                                    <select id="mant_${p.id}">
-                                        <option value="paid" ${p.mantenimiento==='paid'?'selected':''}>Pagado</option>
-                                        <option value="pending" ${p.mantenimiento==='pending'?'selected':''}>Pendiente</option>
-                                        <option value="none" ${p.mantenimiento==='none'?'selected':''}>Sin servicio</option>
-                                    </select>
-                                </div>
-                                <div class="ad-field">
-                                    <label for="status_${p.id}">Fase actual</label>
-                                    <input type="text" id="status_${p.id}" list="fasesList" value="${attr(p.estado)}">
-                                </div>
-                                <div class="ad-field">
-                                    <label for="prog_${p.id}">Progreso (%)</label>
-                                    <input type="number" id="prog_${p.id}" value="${attr(p.progreso)}" min="0" max="100">
-                                </div>
-                                <div class="ad-field wide">
-                                    <label for="url_${p.id}">Enlace del proyecto</label>
-                                    <input type="url" id="url_${p.id}" value="${attr(p.proyecto_url)}" placeholder="https://www.proyecto.com">
-                                </div>
-                                <div class="ad-field">
-                                    <label for="v_${p.id}">Visitas</label>
-                                    <input type="text" id="v_${p.id}" value="${attr(p.visitas)}">
-                                </div>
-                                <div class="ad-field">
-                                    <label for="l_${p.id}">Leads / ventas</label>
-                                    <input type="text" id="l_${p.id}" value="${attr(p.leads)}">
-                                </div>
-                                <div class="ad-form-end wide">
-                                    <button type="submit" class="ad-btn primary" data-save>Guardar cambios</button>
-                                </div>
-                            </form>
-                        </div>
+                    <div class="ad-card-expand">
+                        <div class="ad-card-body">
+                            <div class="ad-card-top" id="sum_${p.id}">${detailsHtml(p)}</div>
 
-                        <div data-pane="chat" hidden>
-                            <div class="chat-messages" id="chat_msgs_${p.id}">
-                                <div class="chat-empty-state v2-empty"><i class="fas fa-spinner fa-spin"></i>Cargando mensajes...</div>
+                            <div class="ad-card-dock">
+                                <div class="ad-actions">
+                                    <button type="button" class="ad-btn sm btn-chat-trigger" id="btn_chat_${p.id}" data-tab="chat" onclick="rowTab(this, '${p.id}')">
+                                        <i class="far fa-comment-alt"></i> Chat <span class="chat-badge" id="chat_badge_${p.id}"></span>
+                                    </button>
+                                    <button type="button" class="ad-btn sm" data-tab="tasks" onclick="rowTab(this, '${p.id}')">
+                                        <i class="fas fa-list-check"></i> Tareas <span class="tk-count" data-tk-count hidden></span>
+                                    </button>
+                                    <button type="button" class="ad-btn sm" data-tab="billing" onclick="rowTab(this, '${p.id}')">
+                                        <i class="fas fa-credit-card"></i> Cobros
+                                    </button>
+                                    <button type="button" class="ad-btn sm" data-tab="edit" onclick="rowTab(this, '${p.id}')">
+                                        <i class="fas fa-sliders-h"></i> Editar
+                                    </button>
+                                </div>
+                                <div class="ad-dock-right">
+                                    <a class="ad-btn sm" href="portal.html?viewAs=${encodeURIComponent(p.cliente_email)}" target="_blank" title="Ver el portal como lo ve el cliente">
+                                        <i class="far fa-eye"></i> Portal cliente
+                                    </a>
+                                </div>
                             </div>
-                            <form class="chat-input-area" onsubmit="handleSendAdminMsg(event, '${p.id}')">
-                                <input type="text" id="chat_in_${p.id}" class="chat-input" placeholder="Escribe al cliente (Enter para enviar)..." autocomplete="off">
-                                <button type="submit" class="chat-send" id="chat_btn_${p.id}" title="Enviar" aria-label="Enviar"><i class="fas fa-paper-plane"></i></button>
-                            </form>
                         </div>
 
-                        <div data-pane="tasks" hidden data-tk-lazy="admin" data-tk-project="${p.id}"></div>
+                        <div id="chat_sec_${p.id}" class="ad-drawer" style="display:none;">
+                            <div data-pane="billing" id="bill_pane_${p.id}" hidden>
+                                ${billingPaneHtml(p)}
+                            </div>
+
+                            <div data-pane="edit" hidden>
+                                <form class="ad-form" onsubmit="saveProject(event, '${p.id}')">
+                                    <div class="ad-field wide">
+                                        <label for="name_${p.id}">Nombre del proyecto</label>
+                                        <input type="text" id="name_${p.id}" value="${attr(p.nombre_proyecto)}" spellcheck="false">
+                                    </div>
+                                    <div class="ad-field">
+                                        <label for="monto_${p.id}">Mantenimiento ($)</label>
+                                        <input type="number" id="monto_${p.id}" value="${attr(p.monto_mantenimiento)}">
+                                    </div>
+                                    <div class="ad-field">
+                                        <label for="mant_${p.id}">Estado de pago</label>
+                                        <select id="mant_${p.id}">
+                                            <option value="paid" ${p.mantenimiento==='paid'?'selected':''}>Pagado</option>
+                                            <option value="pending" ${p.mantenimiento==='pending'?'selected':''}>Pendiente</option>
+                                            <option value="none" ${p.mantenimiento==='none'?'selected':''}>Sin servicio</option>
+                                        </select>
+                                    </div>
+                                    <div class="ad-field">
+                                        <label for="status_${p.id}">Fase actual</label>
+                                        <input type="text" id="status_${p.id}" list="fasesList" value="${attr(p.estado)}">
+                                    </div>
+                                    <div class="ad-field">
+                                        <label for="prog_${p.id}">Progreso (%)</label>
+                                        <input type="number" id="prog_${p.id}" value="${attr(p.progreso)}" min="0" max="100">
+                                    </div>
+                                    <div class="ad-field wide">
+                                        <label for="url_${p.id}">Enlace del proyecto</label>
+                                        <input type="url" id="url_${p.id}" value="${attr(p.proyecto_url)}" placeholder="https://www.proyecto.com">
+                                    </div>
+                                    <div class="ad-field">
+                                        <label for="v_${p.id}">Visitas</label>
+                                        <input type="text" id="v_${p.id}" value="${attr(p.visitas)}">
+                                    </div>
+                                    <div class="ad-field">
+                                        <label for="l_${p.id}">Leads / ventas</label>
+                                        <input type="text" id="l_${p.id}" value="${attr(p.leads)}">
+                                    </div>
+                                    <div class="ad-form-end wide">
+                                        <button type="submit" class="ad-btn primary" data-save>Guardar cambios</button>
+                                    </div>
+                                </form>
+
+                                <div class="ad-access-box">
+                                    <div class="ad-access-head">
+                                        <span><i class="fas fa-key"></i> Acceso del cliente (${escapeHtml(p.cliente_email)})</span>
+                                        <button type="button" class="ad-btn sm" onclick="sendPasswordReset('${attr(p.cliente_email)}', '${attr(p.nombre_proyecto)}')" title="Envía un correo de Supabase para que el cliente configure su propia contraseña">
+                                            <i class="far fa-envelope"></i> Enviar enlace por email
+                                        </button>
+                                    </div>
+                                    <div class="ad-access-row">
+                                        <input type="text" id="newpass_${p.id}" placeholder="Escribe o genera una contraseña (mín. 6 caracteres)" autocomplete="new-password">
+                                        <button type="button" class="ad-btn sm" onclick="generateTempPassword('${p.id}')" title="Generar contraseña segura">
+                                            <i class="fas fa-wand-magic-sparkles"></i> Generar
+                                        </button>
+                                        <button type="button" class="ad-btn sm primary" id="setpass_btn_${p.id}" onclick="setClientPassword('${p.id}', '${attr(p.cliente_email)}')">
+                                            Establecer contraseña
+                                        </button>
+                                        <button type="button" class="ad-btn sm" onclick="copyClientCredentials('${p.id}', '${attr(p.cliente_email)}', '${attr(p.nombre_proyecto)}')" title="Copiar enlace de login, correo y contraseña">
+                                            <i class="far fa-copy"></i> Copiar acceso
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div data-pane="chat" hidden>
+                                <div class="chat-messages" id="chat_msgs_${p.id}">
+                                    <div class="chat-empty-state v2-empty"><i class="fas fa-spinner fa-spin"></i>Cargando mensajes...</div>
+                                </div>
+                                <form class="chat-input-area" onsubmit="handleSendAdminMsg(event, '${p.id}')">
+                                    <input type="text" id="chat_in_${p.id}" class="chat-input" placeholder="Escribe al cliente (Enter para enviar)..." autocomplete="off">
+                                    <button type="submit" class="chat-send" id="chat_btn_${p.id}" title="Enviar" aria-label="Enviar"><i class="fas fa-paper-plane"></i></button>
+                                </form>
+                            </div>
+
+                            <div data-pane="tasks" hidden data-tk-lazy="admin" data-tk-project="${p.id}"></div>
+                        </div>
                     </div>
                 `;
                 list.appendChild(row);
             });
 
             loadOpenTaskCounts();
+            applyFilters();
         }
 
-        // Muestra en cada fila cuántas tareas siguen abiertas, sin abrir el proyecto
+        // Quick 1-click payment status update
+        async function setPaymentStatus(id, nextStatus) {
+            const idx = currentProjects.findIndex(p => p.id === id);
+            if (idx === -1) return;
+            try {
+                await updateProject(id, { mantenimiento: nextStatus });
+                currentProjects[idx].mantenimiento = nextStatus;
+                calculateMetrics(currentProjects);
+                paintRow(currentProjects[idx]);
+                showToast(`${currentProjects[idx].nombre_proyecto}: marcado como ${PAY_LABEL[nextStatus]}`);
+            } catch (err) {
+                console.error(err);
+                showToast('No se pudo actualizar el estado de pago.', 'err');
+            }
+        }
+
+        function quickTogglePay(id) {
+            const p = currentProjects.find(x => x.id === id);
+            if (!p) return;
+            const next = p.mantenimiento === 'paid' ? 'pending' : 'paid';
+            setPaymentStatus(id, next);
+        }
+
+        async function savePayLink(id) {
+            const input = document.getElementById('paylink_' + id);
+            if (!input) return;
+            const val = input.value.trim();
+            localStorage.setItem('jg_paylink_' + id, val);
+            const p = currentProjects.find(x => x.id === id);
+            if (p) {
+                p.stripe_payment_link = val;
+                try {
+                    await updateProject(id, { stripe_payment_link: val || null });
+                } catch (e) {
+                    // Si aún no se ejecutó supabase/pagos.sql, queda guardado en localStorage sin error
+                }
+                paintRow(p);
+            }
+            showToast(val ? 'Enlace de pago guardado para este proyecto.' : 'Enlace de pago eliminado.');
+        }
+
+        async function copyPayLink(id) {
+            const p = currentProjects.find(x => x.id === id);
+            const link = getStoredPayLink(id, p);
+            if (!link) return;
+            try {
+                await navigator.clipboard.writeText(link);
+                showToast('Enlace de pago copiado al portapapeles.');
+            } catch (e) {
+                showToast('No se pudo copiar automáticamente.', 'err');
+            }
+        }
+
+        async function copyBillingSummary(id) {
+            const p = currentProjects.find(x => x.id === id);
+            if (!p) return;
+            const period = new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+            const link = getStoredPayLink(id, p);
+            const text = `Hola! Te comparto el resumen de mantenimiento de ${p.nombre_proyecto} (${period}): ${formatMoney(p.monto_mantenimiento)}.${link ? `\nEnlace de pago seguro: ${link}` : ''}`;
+            try {
+                await navigator.clipboard.writeText(text);
+                showToast('Resumen de cobro copiado para WhatsApp/Email.');
+            } catch (e) {
+                showToast('No se pudo copiar al portapapeles.', 'err');
+            }
+        }
+
+        async function sendPaymentReminder(id) {
+            const p = currentProjects.find(x => x.id === id);
+            if (!p) return;
+            const period = new Date().toLocaleDateString('es-ES', { month: 'long', year: 'numeric' });
+            const link = getStoredPayLink(id, p);
+            const msg = `Hola! Te recuerdo que ya está disponible la cuota de mantenimiento de ${p.nombre_proyecto} (${period}) por ${formatMoney(p.monto_mantenimiento)}.${link ? ` Puedes abonarla directamente aquí: ${link}` : ' Avísame por aquí cuando lo tengas listo.'}`;
+            try {
+                await sendMessage(id, 'ceo', msg);
+                showToast(`Aviso de cobro enviado al chat de ${p.nombre_proyecto}.`);
+            } catch (err) {
+                console.error(err);
+                showToast('Error al enviar el aviso al chat.', 'err');
+            }
+        }
+
+        function exportCsv() {
+            if (!currentProjects.length) {
+                showToast('No hay proyectos para exportar.', 'err');
+                return;
+            }
+            const headers = ['Proyecto', 'Cliente', 'Fase', 'Progreso (%)', 'Visitas', 'Leads', 'Cuota ($)', 'Estado Pago', 'URL'];
+            const rows = currentProjects.map(p => [
+                p.nombre_proyecto || '',
+                p.cliente_email || '',
+                p.estado || '',
+                p.progreso || 0,
+                p.visitas || 0,
+                p.leads || 0,
+                p.monto_mantenimiento || 0,
+                PAY_LABEL[p.mantenimiento] || 'Sin servicio',
+                p.proyecto_url || ''
+            ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(','));
+
+            const csv = [headers.join(','), ...rows].join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `jgstudio-proyectos-${new Date().toISOString().slice(0, 10)}.csv`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast('CSV exportado correctamente.');
+        }
+
+        // Muestra en cada fila cuántas tareas siguen abiertas
         async function loadOpenTaskCounts() {
             const { data, error } = await supabaseClient
                 .from('tareas').select('proyecto_id').neq('estado', 'hecha');
@@ -394,7 +1005,6 @@
                 .subscribe();
         }
 
-        // Los botones de la fila abren Editar, Chat o Tareas; un segundo clic lo cierra
         async function rowTab(btn, id) {
             const sec = document.getElementById('chat_sec_' + id);
             if (!sec) return;
@@ -436,8 +1046,8 @@
                 const osc = audioCtx.createOscillator();
                 const gain = audioCtx.createGain();
                 osc.type = 'sine';
-                osc.frequency.setValueAtTime(587.33, audioCtx.currentTime); // Nota D5
-                osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.08); // Nota A5
+                osc.frequency.setValueAtTime(587.33, audioCtx.currentTime);
+                osc.frequency.setValueAtTime(880, audioCtx.currentTime + 0.08);
                 gain.gain.setValueAtTime(0.18, audioCtx.currentTime);
                 gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
                 osc.connect(gain);
@@ -448,10 +1058,7 @@
         }
 
         async function initProjectChatListener(projectId) {
-            // 1. Calcular mensajes no leídos iniciales desde la base de datos
             await updateUnreadBadge(projectId);
-
-            // 2. Suscribirse a nuevos mensajes en tiempo real
             subscribeToChat(projectId, (newMsg) => {
                 if (isChatOpen(projectId)) {
                     appendAdminMsg(projectId, newMsg);
@@ -467,7 +1074,7 @@
 
         async function updateUnreadBadge(projectId) {
             const lastRead = localStorage.getItem('jg_last_read_' + projectId) || '1970-01-01T00:00:00.000Z';
-            const { data, error } = await supabaseClient
+            const { data } = await supabaseClient
                 .from('mensajes')
                 .select('id, created_at')
                 .eq('proyecto_id', projectId)
@@ -501,7 +1108,6 @@
             badge.classList.add('active');
             btn.classList.add('has-unread');
 
-            // Reiniciar animación de atención
             btn.style.animation = 'none';
             btn.offsetHeight;
             btn.style.animation = '';
@@ -517,9 +1123,9 @@
             if (btn) btn.classList.remove('has-unread');
             localStorage.setItem('jg_last_read_' + projectId, new Date().toISOString());
         }
-        
+
         async function loadAdminChat(id) {
-            const msgsContainer = document.getElementById('chat_msgs_'+id);
+            const msgsContainer = document.getElementById('chat_msgs_' + id);
             if (!msgsContainer) return;
 
             msgsContainer.innerHTML = `
@@ -540,34 +1146,26 @@
                     </div>
                 `;
             } else {
-                messages.forEach(m => {
-                    appendAdminMsg(id, m, false);
-                });
+                messages.forEach(m => appendAdminMsg(id, m, false));
             }
             msgsContainer.scrollTop = msgsContainer.scrollHeight;
         }
 
         function appendAdminMsg(id, m, scroll = true) {
-            const msgsContainer = document.getElementById('chat_msgs_'+id);
+            const msgsContainer = document.getElementById('chat_msgs_' + id);
             if (!msgsContainer) return;
 
-            // Si estaba el empty state, limpiarlo
             const emptyState = msgsContainer.querySelector('.chat-empty-state');
-            if (emptyState) {
-                msgsContainer.innerHTML = '';
-            }
+            if (emptyState) msgsContainer.innerHTML = '';
 
-            // Evitar duplicados por id
-            if (m.id && document.getElementById('admin_msg_' + m.id)) {
-                return;
-            }
+            if (m.id && document.getElementById('admin_msg_' + m.id)) return;
 
             const isCeo = m.sender === 'ceo';
-            const timeStr = m.created_at ? new Date(m.created_at).toLocaleTimeString([], {hour: '2-digit', minute:'2-digit'}) : 'Ahora';
+            const timeStr = m.created_at ? new Date(m.created_at).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : 'Ahora';
             const bubble = document.createElement('div');
             if (m.id) bubble.id = 'admin_msg_' + m.id;
             bubble.className = `msg-bubble ${isCeo ? 'msg-ceo' : 'msg-client'}`;
-            
+
             bubble.innerHTML = `
                 <div class="msg-sender-tag">
                     <i class="${isCeo ? 'fas fa-shield-alt' : 'fas fa-user'}"></i>
@@ -578,24 +1176,21 @@
             `;
             msgsContainer.appendChild(bubble);
 
-            if (scroll) {
-                msgsContainer.scrollTop = msgsContainer.scrollHeight;
-            }
+            if (scroll) msgsContainer.scrollTop = msgsContainer.scrollHeight;
         }
-        
+
         async function handleSendAdminMsg(e, id) {
             if (e) e.preventDefault();
-            const input = document.getElementById('chat_in_'+id);
+            const input = document.getElementById('chat_in_' + id);
             if (!input) return;
 
             const text = input.value.trim();
             if (!text) return;
             input.value = '';
 
-            const btn = document.getElementById('chat_btn_'+id);
+            const btn = document.getElementById('chat_btn_' + id);
             if (btn) btn.disabled = true;
 
-            // Renderizado optimista inmediato
             const tempId = 'temp_' + Date.now();
             appendAdminMsg(id, {
                 id: tempId,
@@ -612,7 +1207,7 @@
                 }
             } catch (err) {
                 console.error("Error al enviar mensaje:", err);
-                alert("Error al enviar mensaje. Por favor verifica la conexión.");
+                showToast("Error al enviar mensaje. Verifica la conexión.", "err");
             } finally {
                 if (btn) btn.disabled = false;
                 if (input) input.focus();
@@ -621,29 +1216,44 @@
 
         function openModal() { document.getElementById('newProjectModal').classList.add('active'); }
         function closeModal() { document.getElementById('newProjectModal').classList.remove('active'); }
-        
+
         async function createProject(e) {
             e.preventDefault();
             const btn = e.target.querySelector('button[type="submit"]');
             btn.textContent = "Creando...";
-            
+            btn.disabled = true;
+
             const nombre = document.getElementById('new_name').value;
             const email = document.getElementById('new_email').value;
             const pass = document.getElementById('new_pass').value;
             const monto = document.getElementById('new_monto').value;
-            
+
             try {
                 await createNewProject(nombre, email, monto, pass);
+                // Confirmar cuenta y fijar contraseña vía API de servidor si está desplegada en Vercel
+                const token = await getAccessToken();
+                if (token && pass && email) {
+                    try {
+                        await fetch('/api/admin-set-password', {
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Authorization': 'Bearer ' + token
+                            },
+                            body: JSON.stringify({ email, password: pass })
+                        });
+                    } catch (e) {}
+                }
                 closeModal();
-                btn.textContent = "Crear Cliente";
-                alert('¡Cliente creado exitosamente en Supabase!');
-                location.reload(); // Recargar para ver el nuevo
-            } catch(error) {
-                btn.textContent = "Error";
-                alert("Hubo un error guardando en Supabase: " + (error.message || error));
+                showToast('Proyecto y acceso del cliente creados correctamente.');
+                setTimeout(() => location.reload(), 650);
+            } catch (error) {
+                btn.textContent = "Crear proyecto y cliente";
+                btn.disabled = false;
+                showToast("Error guardando en Supabase: " + (error.message || error), "err");
             }
         }
-        
+
         async function saveProject(e, id) {
             e.preventDefault();
             const btn = e.target.querySelector('[data-save]');
@@ -651,16 +1261,16 @@
             btn.disabled = true;
 
             const updates = {
-                nombre_proyecto: document.getElementById('name_'+id).value,
-                mantenimiento: document.getElementById('mant_'+id).value,
-                monto_mantenimiento: document.getElementById('monto_'+id).value,
-                estado: document.getElementById('status_'+id).value,
-                progreso: document.getElementById('prog_'+id).value,
-                proyecto_url: document.getElementById('url_'+id).value,
-                visitas: document.getElementById('v_'+id).value,
-                leads: document.getElementById('l_'+id).value
+                nombre_proyecto: document.getElementById('name_' + id).value,
+                mantenimiento: document.getElementById('mant_' + id).value,
+                monto_mantenimiento: document.getElementById('monto_' + id).value,
+                estado: document.getElementById('status_' + id).value,
+                progreso: document.getElementById('prog_' + id).value,
+                proyecto_url: document.getElementById('url_' + id).value,
+                visitas: document.getElementById('v_' + id).value,
+                leads: document.getElementById('l_' + id).value
             };
-            
+
             try {
                 await updateProject(id, updates);
                 const idx = currentProjects.findIndex(p => p.id === id);
@@ -671,9 +1281,11 @@
                 }
                 btn.textContent = 'Guardado';
                 btn.classList.add('saved');
+                showToast('Cambios guardados correctamente.');
             } catch (err) {
                 console.error('Error al guardar:', err);
                 btn.textContent = 'Error al guardar';
+                showToast('Error al guardar cambios.', 'err');
             }
             setTimeout(() => {
                 btn.textContent = 'Guardar cambios';

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>JGStudio — Post · Cuenta su historia (caso Miluca&amp;co)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{ --f-d:'Archivo',sans-serif; --f-s:'Fraunces',serif; --f-m:'JetBrains Mono',monospace; }
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#222;padding:40px}
+
+/* P1 · Noche  ·  L1 · Foto completa */
+.post{width:1080px;height:1350px;position:relative;overflow:hidden;padding:72px;display:flex;flex-direction:column;
+  font-family:var(--f-d);color:#F0ECE5;background:#080808;
+  --r:#D63031;--em:#E84446;--line:rgba(240,236,229,.2);--dim:rgba(240,236,229,.66)}
+.photo{position:absolute;inset:0;background:url(milu_assets/hero.jpg) 80% 0 / cover no-repeat;filter:saturate(.92) contrast(1.04)}
+.shade{position:absolute;inset:0;
+  background:linear-gradient(180deg,#080808 0%,rgba(8,8,8,.99) 10%,rgba(8,8,8,.74) 14%,rgba(8,8,8,.08) 25%,rgba(8,8,8,.12) 40%,rgba(8,8,8,.92) 56%,#080808 66%)}
+.top,.bot{position:relative;z-index:2;display:flex;justify-content:space-between;align-items:center;flex:none;
+  font-family:var(--f-m);font-size:19px;letter-spacing:.14em;text-transform:uppercase}
+.top{padding-bottom:22px;border-bottom:1px solid var(--line)}
+.top b{font-weight:500;color:var(--em)}
+.bot{padding-top:22px;border-top:1px solid var(--line);color:var(--dim)}
+.logo{height:60px;display:block}
+.body{position:relative;z-index:2;flex:1;min-height:0;display:flex;flex-direction:column;justify-content:flex-end}
+
+.kicker{font-family:var(--f-m);font-size:20px;letter-spacing:.16em;text-transform:uppercase;color:var(--em)}
+.h{font-weight:900;font-stretch:62%;text-transform:uppercase;line-height:.86;font-size:116px;margin-top:22px}
+.h span{display:block;white-space:nowrap}
+.h .r{color:var(--r)}
+.h .it{font-family:var(--f-s);font-style:italic;font-weight:400;text-transform:none;letter-spacing:-.03em;font-stretch:100%;color:var(--em);font-size:132px;line-height:.95;margin-top:4px;padding-bottom:10px}
+.p{font-size:30px;line-height:1.36;margin-top:22px;max-width:880px}
+.tags{display:flex;gap:14px;margin-top:30px;margin-bottom:34px}
+.tags span{font-family:var(--f-m);font-size:17px;letter-spacing:.12em;text-transform:uppercase;padding:12px 20px;border:1px solid var(--line);border-radius:999px;background:rgba(8,8,8,.55);color:var(--dim);white-space:nowrap}
+</style>
+</head>
+<body>
+<section class="post" id="s01">
+  <div class="photo"></div><div class="shade"></div>
+  <header class="top"><span>JGS — Caso real</span><span>Moda vintage</span><b>Madrid</b></header>
+  <div class="body">
+    <div class="kicker">Miluca&amp;co · tienda online</div>
+    <h1 class="h">
+      <span>No vendas</span>
+      <span>solo la pieza.</span>
+      <span class="r" style="margin-top:14px">Cuenta su</span>
+      <span class="it">historia.</span>
+    </h1>
+    <p class="p">Miluca&amp;co restaura chaquetas de cuero vintage. Su web arranca por lo que las hace únicas: el oficio y la historia de cada pieza.</p>
+    <div class="tags"><span>Catálogo dinámico</span><span>Filtros sin recarga</span><span>Compra desde el móvil</span></div>
+  </div>
+  <footer class="bot"><img class="logo" src="logo_dark.png" alt="JGStudio"><span>jgstudio.dev</span></footer>
+</section>
+</body>
+</html>

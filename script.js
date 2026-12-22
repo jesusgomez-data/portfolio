@@ -1462,6 +1462,31 @@ window.selectProjectType = function(typeName, sourceId) {
    DYNAMIC ARCHITECTURAL SCHEMATICS ENGINE (#problema & #ia)
    ═══════════════════════════════════════════════════════════ */
 (function initDynamicSchematics() {
+    /* ── Los textos que rotan solos reservan la altura del más largo,
+       para que la página no salte mientras se lee (JGS-002) ── */
+    function lockRotatingTextHeights() {
+        const groups = [
+            ['diag-funnel-lbl', '#diag-funnel-steps [data-lbl]', 'data-lbl'],
+            ['diag-pipe-stage-name', '#diag-card-03 [data-stage]', 'data-stage'],
+            ['diag-pipe-trace', '#diag-card-03 [data-trace]', 'data-trace']
+        ];
+        groups.forEach(([id, sourceSelector, attr]) => {
+            const el = document.getElementById(id);
+            if (!el) return;
+            // El rótulo se fija a sí mismo; los del pipeline, a su fila
+            const box = id === 'diag-funnel-lbl' ? el : el.parentElement;
+            const current = el.innerHTML;
+            box.style.minHeight = '';
+            let max = 0;
+            document.querySelectorAll(sourceSelector).forEach(source => {
+                el.textContent = source.getAttribute(attr);
+                max = Math.max(max, Math.ceil(box.getBoundingClientRect().height));
+            });
+            el.innerHTML = current;
+            if (max) box.style.minHeight = max + 'px';
+        });
+    }
+
     function setup() {
         /* ── 01. CRO FUNNEL: Checkpoint Sync + Counter + Hover/Click ── */
         const funnelCard = document.getElementById('diag-card-01');
@@ -1704,6 +1729,14 @@ window.selectProjectType = function(typeName, sourceId) {
                 sIdx = (sIdx + 1) % nodes.length;
                 nodes.forEach((el, j) => el.classList.toggle('ia-ms-node--active', j === sIdx));
             }, 1650);
+        });
+
+        lockRotatingTextHeights();
+        if (document.fonts) document.fonts.ready.then(lockRotatingTextHeights);
+        let lockTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(lockTimer);
+            lockTimer = setTimeout(lockRotatingTextHeights, 150);
         });
     }
 

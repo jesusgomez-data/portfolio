@@ -9279,3 +9279,17 @@ input[type="text"], input[type="email"], input[type="tel"], input[type="url"], i
     cursor: pointer;
     transition: all 0.28s var(--ease);
 }
+
+/* JGS-002: anchos fijos en los textos que rotan solos, para que no salte la página */
+#diag-funnel-val,
+#diag-pipe-ms { display: inline-block; font-variant-numeric: tabular-nums; }
+#diag-funnel-val { min-width: 3ch; }
+#diag-pipe-ms { min-width: 5ch; text-align: right; }
+.diag-kpi-old { white-space: nowrap; }
+#diag-pipe-stage-name,
+#diag-pipe-trace { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+#diag-card-01, #diag-card-03 { min-width: 0; }
+@media (max-width: 680px) {
+    .diag-kpi-panel { flex-wrap: wrap; }
+    #diag-funnel-lbl { flex: 1 1 110px; min-width: 0; }
+}

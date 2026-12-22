@@ -1223,7 +1223,7 @@ function initExpressQuiz() {
             title: "Web Corporativa & Autoridad",
             desc: "Tu negocio necesita una presencia digital sólida, de alto impacto y orientada a transmitir confianza absoluta y captar clientes en piloto automático.",
             tipoParam: "web",
-            priceTag: "Desde $350 USD",
+            priceTag: "Desde $250 USD",
             features: ["Diseño exclusivo responsive", "SEO & Analítica configurada", "Formulario & WhatsApp directo", "100% Adaptada a móvil"]
         };
 
@@ -1232,7 +1232,7 @@ function initExpressQuiz() {
                 title: "Sistema de Automatización con IA",
                 desc: "Tu principal cuello de botella es la pérdida de tiempo en tareas repetitivas. Diseñamos e integramos flujos inteligentes con n8n, Make e IA para liberar más de 15h a la semana.",
                 tipoParam: "automatizacion",
-                priceTag: "Desde $750 USD",
+                priceTag: "Desde $650 USD",
                 features: ["Integración de herramientas (CRM, Email)", "Agentes IA conversacionales 24/7", "Eliminación de tareas repetitivas", "Optimización de operativa interna"]
             };
         } else if (ans.q1 === 'app' || ans.q2 === 'app') {
@@ -1240,7 +1240,7 @@ function initExpressQuiz() {
                 title: "Desarrollo de App / Plataforma SaaS",
                 desc: "Necesitas una arquitectura a medida escalable. Desarrollamos portales web privados, CRMs personalizados o plataformas SaaS con Next.js y Supabase.",
                 tipoParam: "app",
-                priceTag: "Desde $1.500 USD",
+                priceTag: "Desde $1.000 USD",
                 features: ["Panel de control interactivo", "Base de datos segura & APIs", "Gestión de usuarios y pagos", "Código propio 100% escalable"]
             };
         } else if (ans.q1 === 'leads' && ans.q2 === 'sales') {
@@ -1248,7 +1248,7 @@ function initExpressQuiz() {
                 title: "Landing Page de Alta Conversión",
                 desc: "Ideal para captar clientes inmediatos y maximizar el retorno de tu publicidad. Una estructura diseñada 100% para transformar visitas en mensajes directos.",
                 tipoParam: "landing",
-                priceTag: "Desde $350 USD",
+                priceTag: "Desde $250 USD",
                 features: ["Estructura orientada a ventas", "Carga ultrarrápida (<1s)", "Integración con WhatsApp & CRM", "Optimización móvil avanzada"]
             };
         } else if (ans.q1 === 'leads' || ans.q2 === 'sales') {
@@ -1256,7 +1256,7 @@ function initExpressQuiz() {
                 title: "Tienda Online / E-Commerce",
                 desc: "Tu prioridad es impulsar las ventas. Una plataforma e-commerce completa con catálogo, pagos automatizados y checkout sin fricción.",
                 tipoParam: "ecom",
-                priceTag: "Desde $1.200 USD",
+                priceTag: "Desde $850 USD",
                 features: ["Catálogo dinámico de productos", "Pasarelas de pago (Stripe/Zelle)", "Panel de control de pedidos", "Sin comisiones por venta"]
             };
         }

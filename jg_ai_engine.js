@@ -37,30 +37,30 @@
             variants: [
                 `En la web manejamos **4 planes base de referencia** (en USD), todos con alcance cerrado y código 100% propio:
 
-• **Web Comercial / Landing Page:** Desde **$350 USD**.
-• **IA & Workflows Automatizados:** Desde **$750 USD**.
-• **E-Commerce Completo:** Desde **$1.200 USD**.
-• **Software a Medida / SaaS:** Desde **$1.500 USD**.
+• **Web Comercial / Landing Page:** Desde **$250 USD**.
+• **IA & Workflows Automatizados:** Desde **$650 USD**.
+• **E-Commerce Completo:** Desde **$850 USD**.
+• **Software a Medida / SaaS:** Desde **$1.000 USD**.
 
 ¿Alguno de estos cuatro encaja con lo que tienes en mente?`,
 
                 `Nuestras tarifas parten de una base clara según el tipo de sistema que necesites:
 
-• **$350 USD** para webs corporativas y landings de alta conversión.
-• **$750 USD** para agentes de IA 24/7 y automatización de procesos con n8n/Make.
-• **$1.200 USD** para tiendas online con pasarela de pagos y panel de pedidos.
-• **$1.500 USD** para aplicaciones web a medida, CRMs o plataformas SaaS.
+• **$250 USD** para webs corporativas y landings de alta conversión.
+• **$650 USD** para agentes de IA 24/7 y automatización de procesos con n8n/Make.
+• **$850 USD** para tiendas online con pasarela de pagos y panel de pedidos.
+• **$1.000 USD** para aplicaciones web a medida, CRMs o plataformas SaaS.
 
 No hay cuotas mensuales ocultas por nuestra parte y al finalizar recibes la propiedad total del código.`,
 
-                `El presupuesto depende de la arquitectura del proyecto. En la sección de **Precios Transparentes** de la web verás que las webs comerciales parten desde **$350 USD**, las integraciones de IA desde **$750 USD**, los e-commerce desde **$1.200 USD** y el software o SaaS a medida desde **$1.500 USD**.
+                `El presupuesto depende de la arquitectura del proyecto. En la sección de **Precios Transparentes** de la web verás que las webs comerciales parten desde **$250 USD**, las integraciones de IA desde **$650 USD**, los e-commerce desde **$850 USD** y el software o SaaS a medida desde **$1.000 USD**.
 
 También puedes calcular un estimado por módulos en nuestra [Calculadora de Presupuesto](presupuesto.html).`
             ],
             suggestions: [
-                { text: 'Precio Web ($350+)', query: 'que incluye la web comercial de 350' },
-                { text: 'Precio E-Commerce ($1.200+)', query: 'que incluye el ecommerce de 1200' },
-                { text: 'Precio IA ($750+)', query: 'que incluye el plan de ia de 750' },
+                { text: 'Precio Web ($250+)', query: 'que incluye la web comercial de 250' },
+                { text: 'Precio E-Commerce ($850+)', query: 'que incluye el ecommerce de 850' },
+                { text: 'Precio IA ($650+)', query: 'que incluye el plan de ia de 650' },
                 { text: 'Tiempos de entrega', query: 'cuanto tardan en entregar' }
             ]
         },
@@ -72,12 +72,12 @@ También puedes calcular un estimado por módulos en nuestra [Calculadora de Pre
             keywords: [
                 'precio web', 'cuanto cuesta una web', 'cuanto cuesta una pagina', 'precio landing',
                 'cuanto vale una web', 'web comercial', 'landing page precio', 'coste web',
-                '350', 'web corporativa precio', 'mas barato', 'plan basico', 'web sencilla'
+                '250', 'web corporativa precio', 'mas barato', 'plan basico', 'web sencilla'
             ],
             variants: [
-                `Una **Web Comercial o Landing Page** parte desde **$350 USD**. Incluye diseño UI/UX a medida (sin plantillas), carga ultrarrápida con puntuación **95+ en Core Web Vitals**, optimización SEO técnica e integración directa con tu WhatsApp y CRM. El plazo habitual es de **1 a 2 semanas**.`,
+                `Una **Web Comercial o Landing Page** parte desde **$250 USD**. Incluye diseño UI/UX a medida (sin plantillas), carga ultrarrápida con puntuación **95+ en Core Web Vitals**, optimización SEO técnica e integración directa con tu WhatsApp y CRM. El plazo habitual es de **1 a 2 semanas**.`,
 
-                `El plan de **Web Comercial (desde $350 USD)** está pensado para empresas y profesionales que necesitan transformar visitas en clientes o citas. Un ejemplo real en la web es la plataforma médica de **Fabián Zambrano**, que aumentó un **+60% sus citas directas** con código 100% propio.`
+                `El plan de **Web Comercial (desde $250 USD)** está pensado para empresas y profesionales que necesitan transformar visitas en clientes o citas. Un ejemplo real en la web es la plataforma médica de **Fabián Zambrano**, que aumentó un **+60% sus citas directas** con código 100% propio.`
             ],
             suggestions: [
                 { text: 'Ver caso Fabián Zambrano', query: 'hablame del caso fabian zambrano' },
@@ -92,13 +92,13 @@ También puedes calcular un estimado por módulos en nuestra [Calculadora de Pre
             title: 'Precio y alcance de E-Commerce / Tienda Online',
             keywords: [
                 'precio tienda', 'precio ecommerce', 'precio e-commerce', 'cuanto cuesta una tienda',
-                'tienda online', '1200', '1.200', 'vender online', 'pasarela de pagos',
+                'tienda online', '850', 'vender online', 'pasarela de pagos',
                 'carrito de compras', 'catalogo online', 'ecommerce', 'e-commerce'
             ],
             variants: [
-                `Desarrollar un **E-Commerce a medida** parte desde **$1.200 USD**. Incluye catálogo interactivo ultrarrápido (<0.5s), filtros dinámicos, carrito con cupones, pasarelas de pago (**Stripe, Zelle o transferencia**), panel de control de stock y pedidos en Supabase y correos automáticos con Resend, sin comisiones por venta de plataforma.`,
+                `Desarrollar un **E-Commerce a medida** parte desde **$850 USD**. Incluye catálogo interactivo ultrarrápido (<0.5s), filtros dinámicos, carrito con cupones, pasarelas de pago (**Stripe, Zelle o transferencia**), panel de control de stock y pedidos en Supabase y correos automáticos con Resend, sin comisiones por venta de plataforma.`,
 
-                `Nuestras **tiendas online (desde $1.200 USD)** se programan en **Next.js + Supabase + Stripe** para que carguen al instante en móvil y no dependas de cuotas o comisiones de plataformas de alquiler. En la web tienes dos casos reales en producción: **Stencil2** (` + '`stencil2.com`' + `) y **Milu & Co**, que lograron sus primeros leads y ventas en menos de 48 horas.`
+                `Nuestras **tiendas online (desde $850 USD)** se programan en **Next.js + Supabase + Stripe** para que carguen al instante en móvil y no dependas de cuotas o comisiones de plataformas de alquiler. En la web tienes dos casos reales en producción: **Stencil2** (` + '`stencil2.com`' + `) y **Milu & Co**, que lograron sus primeros leads y ventas en menos de 48 horas.`
             ],
             suggestions: [
                 { text: 'Ver caso Stencil2', query: 'como hicieron la tienda stencil2' },
@@ -113,12 +113,12 @@ También puedes calcular un estimado por módulos en nuestra [Calculadora de Pre
             title: 'Precio y alcance de IA & Workflows',
             keywords: [
                 'precio ia', 'precio automatizacion', 'cuanto cuesta un chatbot', 'precio bot',
-                '750', 'precio agente ia', 'coste automatizacion', 'cuanto vale automatizar', 'precio n8n'
+                '650', 'precio agente ia', 'coste automatizacion', 'cuanto vale automatizar', 'precio n8n'
             ],
             variants: [
-                `El plan de **IA & Workflows** comienza desde **$750 USD**. Incluye agentes conversacionales entrenados con la información real de tu negocio para atender 24/7 (en Web, WhatsApp o Instagram), cualificación automática de leads y flujos en **n8n o Make** conectados a tu base de datos y CRM.`,
+                `El plan de **IA & Workflows** comienza desde **$650 USD**. Incluye agentes conversacionales entrenados con la información real de tu negocio para atender 24/7 (en Web, WhatsApp o Instagram), cualificación automática de leads y flujos en **n8n o Make** conectados a tu base de datos y CRM.`,
 
-                `Por una inversión base desde **$750 USD**, implementamos sistemas de IA que responden en **~0.6 segundos**, generan presupuestos, agendan reuniones en Google Calendar y sincronizan datos en Supabase en ~180ms. En el caso de **Elianis Romero**, por ejemplo, esto le ahorra más de **3 horas diarias** de trabajo manual.`
+                `Por una inversión base desde **$650 USD**, implementamos sistemas de IA que responden en **~0.6 segundos**, generan presupuestos, agendan reuniones en Google Calendar y sincronizan datos en Supabase en ~180ms. En el caso de **Elianis Romero**, por ejemplo, esto le ahorra más de **3 horas diarias** de trabajo manual.`
             ],
             suggestions: [
                 { text: 'Ver caso Elianis Romero', query: 'caso elianis romero' },
@@ -133,13 +133,13 @@ También puedes calcular un estimado por módulos en nuestra [Calculadora de Pre
             title: 'Precio y alcance de Software a Medida y SaaS',
             keywords: [
                 'precio saas', 'precio app', 'precio software', 'cuanto cuesta una app',
-                '1500', '1.500', 'desarrollo a medida', 'crm a medida', 'plataforma web',
+                '1000', '1.000', 'desarrollo a medida', 'crm a medida', 'plataforma web',
                 'software a medida', 'saas', 'multitenant'
             ],
             variants: [
-                `El desarrollo de **Software a Medida o Plataformas SaaS** parte desde **$1.500 USD**. Construimos arquitecturas full-stack en **Next.js 15, TypeScript y PostgreSQL (Supabase RLS)** con autenticación por roles, paneles operativos en tiempo real, APIs propias y cobros recurrentes con Stripe Connect.`,
+                `El desarrollo de **Software a Medida o Plataformas SaaS** parte desde **$1.000 USD**. Construimos arquitecturas full-stack en **Next.js 15, TypeScript y PostgreSQL (Supabase RLS)** con autenticación por roles, paneles operativos en tiempo real, APIs propias y cobros recurrentes con Stripe Connect.`,
 
-                `Si necesitas una aplicación web compleja, un CRM interno o un producto SaaS propio, la inversión inicia en **$1.500 USD**. Nuestro caso principal en la web es **RivalFit** (` + '`rivalfit.app`' + `), una plataforma multitenant para gimnasios y boxes de CrossFit con el 100% de sus cobros automatizados y +85% de retención de atletas.`
+                `Si necesitas una aplicación web compleja, un CRM interno o un producto SaaS propio, la inversión inicia en **$1.000 USD**. Nuestro caso principal en la web es **RivalFit** (` + '`rivalfit.app`' + `), una plataforma multitenant para gimnasios y boxes de CrossFit con el 100% de sus cobros automatizados y +85% de retención de atletas.`
             ],
             suggestions: [
                 { text: 'Explorar caso RivalFit', query: 'caso rival fit' },
@@ -630,10 +630,10 @@ Como cuenta en la sección **Sobre mí**, esa etapa clínica le enseñó a anali
             ],
             variants: [
                 `Según lo que busques resolver hoy:
-• Si quieres **captar clientes o citas rápido**, te conviene una **Web Comercial / Landing CRO** (desde $350 USD).
-• Si vendes **productos físicos**, un **E-Commerce a medida** sin comisiones (desde $1.200 USD).
-• Si pierdes horas **respondiendo mensajes o pasando datos a mano**, **IA & Workflows** (desde $750 USD).
-• Si quieres lanzar una **plataforma propia o gestionar usuarios**, **Software a Medida / SaaS** (desde $1.500 USD).
+• Si quieres **captar clientes o citas rápido**, te conviene una **Web Comercial / Landing CRO** (desde $250 USD).
+• Si vendes **productos físicos**, un **E-Commerce a medida** sin comisiones (desde $850 USD).
+• Si pierdes horas **respondiendo mensajes o pasando datos a mano**, **IA & Workflows** (desde $650 USD).
+• Si quieres lanzar una **plataforma propia o gestionar usuarios**, **Software a Medida / SaaS** (desde $1.000 USD).
 
 También puedes hacer el **[Diagnóstico Express de 30 segundos](#express-quiz)** aquí mismo en la web para que el sistema te recomiende la opción ideal en 3 preguntas.`
             ],
@@ -922,8 +922,8 @@ También puedes hacer el **[Diagnóstico Express de 30 segundos](#express-quiz)*
             ]);
 
             this.synonyms = {
-                'barato': ['precio', 'tarifa', '350', 'web comercial'],
-                'economico': ['precio', 'tarifa', '350', 'web comercial'],
+                'barato': ['precio', 'tarifa', '250', 'web comercial'],
+                'economico': ['precio', 'tarifa', '250', 'web comercial'],
                 'caro': ['precio', 'tarifa', 'inversion'],
                 'costar': ['precio', 'cuanto cuesta', 'tarifa'],
                 'cobrar': ['precio', 'tarifa', 'pagos'],
